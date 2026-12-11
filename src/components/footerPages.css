@@ -1,0 +1,62 @@
+.footer-info-page {
+  background: linear-gradient(var(--gradient-navy), #123b78 38rem, #275fa4 65rem, #184982);
+}
+.footer-info-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 12.5rem 0 3rem;
+  text-align: center;
+}
+.footer-info-hero h1 {
+  max-width: 22ch;
+  margin-inline: auto;
+  font-size: 4.5rem;
+  font-weight: 500;
+  letter-spacing: -.03em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.footer-info-page .project-search { background: rgb(255 255 255 / 8%); }
+.footer-info-hero .project-search { margin-bottom: 0; }
+.faq-category {
+  padding: .6rem 1rem;
+  border: 1px solid var(--white-30);
+  border-radius: 2rem;
+  cursor: pointer;
+}
+.faq-category:is(:hover, [aria-pressed="true"]) { background: white; color: var(--blue-dark); }
+.faq-question, .client-review {
+  padding: 1.5rem;
+  border-radius: .875rem;
+  background: white;
+  color: var(--blue-dark);
+}
+.faq-question { scroll-margin-top: 6rem; }
+.faq-question summary { cursor: pointer; font-size: 1.125rem; font-weight: 500; }
+.faq-answer { padding-top: 1rem; color: var(--blue-dark-70); }
+.faq-answer p + p { margin-top: .75rem; }
+.faq-answer a { color: var(--blue); text-decoration: underline; }
+.faq-answer :is(ul, ol) { padding-left: 1.5rem; list-style: revert; }
+.reviews-intro { display: grid; align-content: center; min-height: 78svh; }
+.client-review { display: flex; flex-direction: column; overflow-wrap: anywhere; }
+
+.policy-layout {
+  display: grid;
+  grid-template-columns: minmax(13rem, 1fr) minmax(0, 3fr);
+  gap: 3rem;
+  padding-block: 10rem 5rem;
+}
+.policy-copy { grid-area: auto; }
+.policy-copy h1 { font-size: 3rem; line-height: 1.1; font-weight: 500; color: var(--blue-dark); scroll-margin-top: 6rem; }
+.policy-copy h2 { font-size: 2.5rem; }
+.policy-copy table { display: block; max-width: 100%; overflow-x: auto; }
+.policy-copy :is(th, td) { min-width: 7rem; padding: .75rem; border: 1px solid var(--blue-dark-10); text-align: left; vertical-align: top; }
+.policy-copy th { background: var(--grey-light); }
+
+@media (max-width: 767px) {
+  .footer-info-hero { padding: 7rem 0 2rem; }
+  .footer-info-hero h1 { font-size: 2.35rem; }
+  .reviews-intro { min-height: auto; }
+  .policy-layout { grid-template-columns: minmax(0, 1fr); gap: 2rem; padding-block: 6rem 3rem; }
+  .policy-copy :is(h1, h2) { font-size: 2rem; }
+}

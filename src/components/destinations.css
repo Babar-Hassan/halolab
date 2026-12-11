@@ -1,0 +1,427 @@
+.destination {
+  min-height: 100svh;
+  background: var(--gradient-navy);
+}
+.destination .halo-container {
+  max-width: 87rem;
+}
+.destination .header-nav-light > a:hover,
+.destination .header-nav-light button[aria-expanded]:is(:hover, [aria-expanded="true"]) {
+  color: var(--blue);
+}
+.destination-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0.65rem 1.5rem;
+  border-radius: 4rem;
+  background: var(--blue);
+  color: white;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.destination-button:hover {
+  background: var(--royal-blue);
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+.destination-breadcrumb {
+  display: flex;
+  gap: 0.65rem;
+  align-items: center;
+  color: var(--white-60);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+.destination-breadcrumb a:hover {
+  color: white;
+  text-decoration: underline;
+}
+
+.service-intro {
+  background: linear-gradient(var(--gradient-navy) 18%, #03143e 63%, #1856aa);
+}
+.service-hero-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-top: 1rem;
+  padding: clamp(2.5rem, 5vw, 4rem) clamp(1rem, 3vw, 2.5rem) 2rem;
+  border-radius: 0 0 1.5rem 1.5rem;
+  background:
+    linear-gradient(transparent 3rem, var(--royal-blue) 3rem),
+    url("/images/navigation/service-card.svg") top / 100% auto no-repeat;
+}
+.service-hero-card .destination-button {
+  background: var(--yellow);
+  color: var(--blue-dark);
+}
+.service-hero,
+.service-cover-hero {
+  position: relative;
+  padding: 8.4rem 0 4rem;
+}
+.service-heading-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-top: 8.5rem;
+}
+.service-heading-row h1 {
+  margin-bottom: 1.25rem;
+  color: var(--white-60);
+  font:
+    italic 1.375rem/1 "Instrument Serif",
+    Georgia,
+    serif;
+}
+.service-heading-row h2,
+.service-overview h2,
+.studio-heading,
+.about-hero h1,
+.healthcare-hero h1 {
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.service-heading-row h2 {
+  max-width: 58rem;
+  font-size: 4rem;
+}
+.service-aside {
+  flex: none;
+  width: 17.5rem;
+}
+.service-aside p {
+  max-width: 14.5rem;
+  margin-bottom: 2rem;
+  color: var(--white-70);
+  line-height: 1.4;
+}
+.service-avatars {
+  display: flex;
+  flex: none;
+}
+.service-avatars img {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+}
+.service-reel {
+  position: relative;
+  width: min(100%, 47.5rem);
+  margin: 5rem auto 0;
+  aspect-ratio: 2 / 1;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  background: #080917;
+}
+.service-reel :is(button, img, iframe, video) {
+  width: 100%;
+  height: 100%;
+}
+.service-reel button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.service-reel img {
+  position: absolute;
+  inset: 0;
+  object-fit: cover;
+}
+.service-reel button span {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.75rem 1rem;
+  border-radius: 3rem;
+  background: #02021eda;
+  color: white;
+  font-size: 0.875rem;
+}
+.service-reel button:focus-visible {
+  outline-offset: -4px;
+}
+.service-overview {
+  padding: 7rem 0;
+  background: var(--grey-light);
+  color: var(--blue-dark);
+}
+.service-overview h2 {
+  max-width: 18ch;
+  margin-bottom: 3rem;
+  font-size: 3.5rem;
+}
+.service-topics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+}
+.service-topics article {
+  padding-top: 1rem;
+  border-top: 1px solid var(--blue-dark-30);
+}
+.service-topics article > span {
+  color: var(--blue);
+  font-size: 1.5rem;
+}
+.service-topics h3 {
+  margin: 0.75rem 0;
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+.service-topics p {
+  max-width: 36ch;
+  color: var(--blue-dark-70);
+}
+
+.service-cover-hero {
+  background:
+    linear-gradient(transparent 45%, var(--blue-dark)),
+    url("/images/navigation/discovery.jpg") center / cover;
+}
+.service-cover-hero > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: calc(100svh - 12.4rem);
+}
+.service-cover-hero h1 {
+  font:
+    500 1.125rem/1.4 "Suisse",
+    sans-serif;
+}
+.service-cover-hero .destination-button {
+  width: 100%;
+}
+.healthcare-hero {
+  padding: 10rem 0 7rem;
+  background: linear-gradient(#c2cdd3, #edf1f3);
+  color: var(--blue-dark);
+}
+.healthcare-hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+}
+.healthcare-hero h1,
+.about-hero h1 {
+  font-size: 4.5rem;
+}
+.healthcare-hero h1 {
+  max-width: 34rem;
+}
+.healthcare-hero p {
+  max-width: 36rem;
+  margin: 1.75rem 0 2.5rem;
+  font-size: 1.5rem;
+  line-height: 1.4;
+  color: var(--blue-dark-60);
+}
+.healthcare-hero .destination-button {
+  background: var(--blue-dark);
+}
+.healthcare-hero .secondary {
+  background: transparent;
+  border: 1px solid currentColor;
+  color: var(--blue-dark);
+}
+.healthcare-art {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+}
+.healthcare-heart {
+  width: min(100%, 32rem);
+}
+.healthcare-badges {
+  display: flex;
+  align-self: flex-end;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+.healthcare-badges img {
+  height: 2.5rem;
+  width: auto;
+}
+
+.health-service-hero {
+  background: linear-gradient(#e1e8ea, #f5f7f7);
+  color: var(--blue-dark);
+}
+.health-service-hero .service-heading-row h1,
+.health-service-hero .service-aside p { color: var(--blue-dark-70); }
+.health-service-hero .destination-button { background: var(--blue-dark); }
+.health-service-hero .service-reel { width: min(100%, 65rem); }
+
+.studio-content,
+.projects-page {
+  padding-block: 10rem 6rem;
+}
+.studio-heading {
+  max-width: 20ch;
+  font-size: 3.5rem;
+}
+.blog-index {
+  background: linear-gradient(var(--articles-deep-blue), #195ab9 66%, #3977c8);
+}
+.blog-index-card:is(:hover, :focus-visible) {
+  background: rgb(255 255 255 / 3%);
+  box-shadow: inset 0 0 1.667rem rgb(255 255 255 / 16%);
+}
+.about-hero {
+  position: relative;
+  display: grid;
+  min-height: 85svh;
+  padding: 8rem 1rem;
+  place-items: center;
+  overflow: hidden;
+  text-align: center;
+  background: radial-gradient(ellipse at 50% 70%, #161447, var(--gradient-navy) 62%);
+}
+.about-hero h1 {
+  max-width: 22ch;
+}
+.about-hero + .studio-content {
+  padding-top: 4rem;
+}
+.project-search {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: min(100%, 32rem);
+  margin: 2rem auto 3rem;
+  padding: 0.9rem 1.25rem;
+  border-radius: 2rem;
+  border: 1px solid var(--white-30);
+}
+.project-search:focus-within {
+  border-color: white;
+}
+.project-search input {
+  width: 100%;
+  min-width: 0;
+  outline: none;
+}
+.project-card {
+  text-align: left;
+  cursor: pointer;
+}
+
+@media (max-width: 991px) {
+  .service-hero,
+  .service-cover-hero {
+    padding-top: 6.5rem;
+  }
+  .service-heading-row {
+    align-items: flex-start;
+    flex-direction: column;
+    margin-top: 4rem;
+  }
+  .service-heading-row h2,
+  .studio-heading,
+  .service-overview h2 {
+    font-size: 2.75rem;
+  }
+  .service-aside {
+    width: auto;
+  }
+  .service-aside p {
+    max-width: 26rem;
+    margin-bottom: 1rem;
+  }
+  .service-reel {
+    margin-top: 3rem;
+  }
+  .service-cover-hero > div {
+    min-height: calc(85svh - 9rem);
+  }
+  .healthcare-hero {
+    padding-top: 8rem;
+  }
+  .healthcare-hero-grid {
+    gap: 2rem;
+  }
+  .healthcare-hero h1,
+  .about-hero h1 {
+    font-size: 3.5rem;
+  }
+  .healthcare-hero p {
+    font-size: 1.25rem;
+  }
+  .studio-content,
+  .projects-page {
+    padding-top: 8rem;
+  }
+}
+@media (max-width: 767px) {
+  .service-hero,
+  .service-cover-hero {
+    padding-bottom: 2rem;
+  }
+  .service-heading-row {
+    margin-top: 3rem;
+    gap: 1.5rem;
+  }
+  .service-heading-row h2,
+  .studio-heading,
+  .service-overview h2 {
+    font-size: 2.35rem;
+  }
+  .service-heading-row h1 {
+    margin-bottom: 0.75rem;
+  }
+  .destination-button {
+    min-height: 2.5rem;
+    font-size: 0.75rem;
+  }
+  .service-avatars img {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+  .service-overview {
+    padding-block: 3rem;
+  }
+  .service-overview h2 {
+    margin-bottom: 2rem;
+  }
+  .service-topics,
+  .healthcare-hero-grid {
+    grid-template-columns: 1fr;
+  }
+  .healthcare-hero {
+    padding: 6.5rem 0 3rem;
+  }
+  .healthcare-hero h1,
+  .about-hero h1 {
+    font-size: 2.75rem;
+  }
+  .healthcare-heart {
+    max-width: 18rem;
+  }
+  .healthcare-badges {
+    align-self: center;
+  }
+  .healthcare-badges img {
+    height: 1.75rem;
+  }
+  .studio-content,
+  .projects-page {
+    padding-block: 6.5rem 3rem;
+  }
+}

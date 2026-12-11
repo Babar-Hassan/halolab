@@ -1,0 +1,180 @@
+<figure>
+  <img src="/images/blog/physician-first-design-01.avif" alt="Physician workflow in clinical software" width="1920" height="1095" loading="lazy" decoding="async">
+  <figcaption>Real-world care isn’t often as linear as software workflows</figcaption>
+</figure>
+
+<p>At the end of a busy day, the last patient has left, but the physician may still have several notes to finish and messages to answer. Some of this work can extend beyond scheduled hours. An EHR that doesn't fit naturally into the physician's workflow can add to that burden.</p>
+
+<p>The <a href="https://ama-assn.org/practice-management/physician-health/us-physician-burnout-hits-lowest-rate-covid-19">AMA’s 2024 survey</a> highlights the scale of the problem: 43.2% of physicians reported at least one symptom of burnout. More than a third of respondents said that ineffective EHR systems, in-basket demands, and time-consuming documentation take away from patient care and often extend beyond working hours.</p>
+
+<p>Software isn’t the only contributor to burnout, but EHR UX design is one area clinical leaders can improve directly. Physician-first design builds on human-centered design in healthcare by shaping clinical interfaces around physicians’ real tasks, decisions, and workflows. In this guide, we explain how to apply this approach and evaluate its impact.</p>
+
+<h2 id="what-is-physician-workflow">What is physician workflow?</h2>
+
+<p>Clinical tasks are the core of medical care: reviewing a patient’s history and results, examining the patient, and deciding on diagnosis and treatment. Administrative work surrounds that care and makes it official: writing visit notes, signing orders, and answering messages from patients and pharmacies. Much of this work is required, and parts of it still involve clinical judgment — answering a patient message can mean assessing symptoms, and signing an order means confirming it’s safe. What varies is how much time the tool adds around that judgment.</p>
+
+<p>In practice, the two constantly interleave. A medication change made during a visit, for instance, doesn’t end when the patient leaves: the physician still needs to sign the prescription and may receive a follow-up request from the pharmacy the next morning. Most of those steps pass through the EHR workflow, so the way it handles them shapes how long the whole chain takes.</p>
+
+<p>Interruptions also shape the workday. A physician reviewing one patient’s results may be pulled away by a message about another patient, then return to the first task several minutes later. Clinical tools need to support these switches without making physicians lose their place.</p>
+
+<figure>
+  <img src="/images/blog/physician-first-design-02.avif" alt="Clinical workflow across patient care tasks" width="1920" height="1095" loading="lazy" decoding="async">
+  <figcaption>Every clinical decision leaves a trail of follow-up tasks</figcaption>
+</figure>
+
+<h2 id="how-clinical-ux-can-reduce-physician-workload">How clinical UX can reduce physician workload</h2>
+
+<p>Physician workload depends on more than software. Patient volume, staffing shortages, and payer rules all add to it. Constant warnings add another layer of work, and <a href="https://www.halo-lab.com/blog/alert-fatigue-in-healthcare">alert fatigue in healthcare software</a> can lead clinicians to tune out even urgent notifications.</p>
+
+<blockquote>Every unnecessary step adds to the work physicians already have.</blockquote>
+
+<p>Not every source of physician workload can be addressed through software design. Still, clinical UX teams can reduce the friction that poorly designed tools add to everyday work. Several improvements are particularly useful:</p>
+
+<ul>
+  <li><strong>Unnecessary actions.</strong> Prefilling known details and keeping common actions easy to find reduces extra clicks during every visit.</li>
+  <li><strong>Interruptions from the tool itself.</strong> When only critical alerts interrupt, and the rest wait in a side panel, attention stays with the patient.</li>
+  <li><strong>Duplicate documentation.</strong> When the same details are needed in the clinical note, order, and billing form, transferring information between steps lets clinicians provide it once.</li>
+  <li><strong>Work that spills past clinic hours.</strong> Grouping inbox items by type and allowing quick sign-off for normal results helps physicians finish more of them during the day.</li>
+</ul>
+
+<p>Small improvements across routine tasks can add up over a full clinic day, helping physicians spend less time on unnecessary interactions. To make those improvements, teams first need to understand where extra work appears in the physician’s day.</p>
+
+<h2 id="designing-clinical-tools-around-physician-workflow">Designing clinical tools around physician workflow</h2>
+
+<p>Designing around physician workflow begins with a simple exercise: follow what a physician does at each stage of care, note where the interface slows them down, and design for that exact moment.</p>
+
+<figure>
+  <img src="/images/blog/physician-first-design-03.avif" alt="Physician workflow across clinical tasks" width="1920" height="1095" loading="lazy" decoding="async">
+  <figcaption>Each stage of the workday asks something different of the screen</figcaption>
+</figure>
+
+<h3>Information review</h3>
+
+<p>Before seeing a patient, a physician often needs to understand what has changed since the last visit. In EHRs, the answer is spread across lab tabs, specialist letters, and medication history sorted by date, so the doctor spends the minutes between patients assembling it by hand.</p>
+
+<p>A physician-first summary screen can do that for them. It puts recent changes at the top and highlights anything new since the last visit. Trends, such as changes in kidney function, appear in a simple chart rather than a long list of numbers. Each item links to its source, so physicians can check the details without losing their place.</p>
+
+<p>Presenting complex medical data clearly was also a key challenge in the <a href="https://www.halo-lab.com/projects/hospital-grade-rpm-system">hospital-grade remote patient monitoring</a> platform designed by Halo Lab. The team analyzed chronic care and RPM workflows to design dashboards for real-time vital tracking, patient management, and reporting.</p>
+
+<h3>Patient assessment</h3>
+
+<p>From the patient’s side of the desk, a good assessment involves a doctor who listens and examines, paying more attention to the person in front of them than to the keyboard. What does it mean for the interface? While the physician talks to the patient, it should require almost no effort. A compact visit view with key data, large tap targets on a tablet, and findings recorded in one tap or a short phrase keep the screen in a supporting role. A clear trend chart can even become part of the conversation when the physician turns it toward the patient to explain a result.</p>
+
+<h3>Clinical documentation</h3>
+
+<p>Clinical documentation should capture a physician’s assessment without requiring unnecessary formatting, navigation, or repeated data entry. The interface can support this in a few ways:</p>
+
+<ul>
+  <li><strong>Specialty-specific templates.</strong> Notes can be structured around the information relevant to each specialty, without unnecessary sections to complete or remove.</li>
+  <li><strong>Easy reuse of existing data.</strong> Physicians should be able to review and update information already in the record rather than entering it again.</li>
+  <li><strong>Verifiable AI-generated drafts.</strong> Where available, source information should be accessible so physicians can check generated content and correct inaccuracies.</li>
+</ul>
+
+<p>AI drafts can save time only when physicians trust them. That trust comes from transparency: a draft that shows its sources and is easy to correct takes less effort to verify than one the physician has to check line by line.</p>
+
+<h3>Orders and care delivery</h3>
+
+<p>Placing orders should be straightforward without limiting clinical judgment. Condition-specific order sets can help physicians select and adjust relevant tests or treatments, while contextual allergy alerts support medication safety. Once orders are placed, a shared status view can show which tests are pending, which results are available, and which treatments have been administered. This helps physicians follow the care plan without navigating multiple screens or contacting different departments for routine updates.</p>
+
+<h3>Work between patient visits</h3>
+
+<p>Refill requests are a routine part of the inbox, yet reviewing one safely still requires information from the patient’s chart. If the request arrives as a single line of text, the physician may need to open the record, find relevant lab results, and check when the patient was last seen. Showing this information alongside the request, with clear options to approve, reply, or forward it to a nurse, lets physicians decide on the next action without unnecessary navigation. The same approach can make other inbox tasks easier to manage between visits.</p>
+
+<h2 id="what-makes-an-ehr-easier-for-physicians-to-use">What makes an EHR easier for physicians to use?</h2>
+
+<p>Physicians judge an interface in the first seconds of every task: can they find what they need, and can they trust what they see? Several EHR design principles can make these everyday interactions easier:</p>
+
+<ul>
+  <li><strong>Consistent interface patterns and logic.</strong> When common actions appear in different places across the EHR, physicians can’t rely on familiar interface patterns. A <a href="https://www.halo-lab.com/blog/design-systems-in-healthcare">shared design system</a> helps maintain consistent components and interaction rules across the product, making routine actions easier to find and use.</li>
+  <li><strong>Meaningful colors and status indicators.</strong> Color works best with a few fixed meanings, such as critical, abnormal, pending, and complete. Each status also needs an icon or a label, since color alone is easy to miss and doesn’t work for color-blind users. A result marked with a red triangle and the word “Critical” can’t be confused with an overdue task.</li>
+  <li><strong>Saved user preferences.</strong> Every doctor settles into habits, like opening a chart on the latest results. If the EHR saves them, every chart starts in the doctor’s preferred view, with no need to adjust tabs, sorting, or layout at each login.</li>
+  <li><strong>Role-based views.</strong> A surgeon, a hospitalist, and a nurse open the same record for different reasons. A role-based interface starts each with the information and actions they use most, while keeping other information accessible according to their permissions.</li>
+  <li><strong>Predictable information layout.</strong> Facts a physician must never miss, such as allergies and active problems, belong in the same place on every screen, usually a fixed patient header.</li>
+  <li><strong>Intuitive navigation.</strong> A global search that finds a lab value, a note, or an order by name, plus a reliable way back to the previous screen, lets physicians move through the record without memorizing menus.</li>
+</ul>
+
+<p>These principles also apply to clinical platforms beyond traditional EHRs. When redesigning a legacy <a href="https://www.halo-lab.com/projects/lis">laboratory information system</a>, Halo Lab mapped diagnostic workflows and defined interface logic for different lab roles. The team designed over 50 screens around high-volume lab routines, focusing on clear navigation, role-specific needs, and reduced cognitive load.</p>
+
+<figure>
+  <img src="/images/blog/physician-first-design-04.avif" alt="Laboratory information system redesign by Halo Lab" width="1920" height="1095" loading="lazy" decoding="async">
+  <figcaption>Built around real lab routines: LIS by Halo Lab</figcaption>
+</figure>
+
+<h2 id="why-physician-input-matters-in-clinical-ux-design">Why physician input matters in clinical UX design</h2>
+
+<p>Designers can learn a lot about a workflow from documents and stakeholder interviews, but many of the details that slow physicians down become visible only when the team observes real clinical work. That’s why physicians should take part in the process from early research to final testing.</p>
+
+<p>When a designer shadows a physician during a clinic shift, they may notice workarounds that rarely appear in requirements, such as results copied manually from one system into another.</p>
+
+<blockquote>If a physician keeps a sticky note next to the screen, the screen is missing something.</blockquote>
+
+<p>Product specialists are often unsure if a field or a confirmation step matters clinically. A clinician can explain that a field is rarely used in their specialty, or that a confirmation helps prevent a real error and should stay. This input lets the team simplify the interface without creating new risks.</p>
+
+<p>Lastly, a flow that looks efficient in a design review may still be slow with real patients and a full schedule. Asking physicians to complete realistic tasks with a clinical prototype shows if the new design saves time or only shifts the effort to another screen.</p>
+
+<h2 id="how-to-know-if-the-design-supports-physician-workflow">How to know if the design supports physician workflow</h2>
+
+<p>To understand how well an EHR supports physicians’ work, it helps to look beyond the interface itself and assess how it performs in practice. Three types of evidence help build that picture: performance metrics, observations of clinical work, and signs of everyday adoption.</p>
+
+<h3>Performance and safety metrics</h3>
+
+<p>Most EHRs keep detailed activity logs, so you can set a baseline before launch and track the same measures afterward. Researchers have proposed a <a href="https://www.ama-assn.org/practice-management/digital-health/7-key-ways-gauge-physician-time-lost-ehr-work">standard set of EHR log metrics</a> normalized per eight hours of scheduled patient time, which keeps results comparable across clinicians with different schedules. These metrics, together with task-level efficiency measures, can help teams evaluate changes in clinical workflows:</p>
+
+<ul>
+  <li><strong>EHR time and after-hours work</strong>: total EHR time, documentation and inbox time, and activity outside scheduled hours.</li>
+  <li><strong>Task efficiency</strong>: steps and time needed to complete common actions, such as renewing prescriptions or finding lab results.</li>
+</ul>
+
+<p>Alongside EHR usage metrics, teams can track other indicators of usability, efficiency, and safety:</p>
+
+<ul>
+  <li><strong>Safety indicators</strong>: alert override rates and order entry errors.</li>
+  <li><strong>Interruption recovery</strong>: how easily physicians return to unfinished notes or orders.</li>
+  <li><strong>Usability and workload</strong>: System Usability Scale (SUS) and NASA Task Load Index (NASA-TLX) scores, collected during usability testing after each design iteration.</li>
+</ul>
+
+<h3>Observation and testing</h3>
+
+<p>Metrics show what changed, while observation explains why. Clinical shadowing after launch reveals if earlier workarounds are still in use. There’s also think-aloud testing, where physicians explain their thought process as they work through realistic cases. This helps reveal how well the screen layout fits the way they approach their work.</p>
+
+<h3>Adoption signals</h3>
+
+<p>In daily practice, a well-fitted tool needs little explanation: clinicians can complete routine tasks without relying on temporary fixes or repeated assistance. Short, regular feedback sessions help identify remaining friction and catch new problems as clinical routines change.</p>
+
+<figure>
+  <img src="/images/blog/physician-first-design-05.avif" alt="EHR interface designed around physician workflow" width="1920" height="1095" loading="lazy" decoding="async">
+  <figcaption>Fewer steps by day, fewer charts left for the evening</figcaption>
+</figure>
+
+<h2 id="physician-workflow-belongs-at-the-center-of-clinical-ux">Physician workflow belongs at the center of clinical UX</h2>
+
+<p>Physician-first design comes down to one commitment: the tool adapts to the workday, not the other way around. Clinical tools built with that in mind can be easier to learn, reduce the need for workarounds, and allow physicians to focus more on patient care.</p>
+
+<p>Getting there doesn’t require rebuilding everything at once. The best place to start is where physicians lose time to unnecessary steps or confusing navigation. Even targeted improvements can make everyday clinical work easier, as long as they support safe clinical decisions.</p>
+
+<h2 id="faq">FAQ</h2>
+
+<details>
+  <summary>How does physician-first differ from patient-centered design?</summary>
+  <p>Physician-first design centers on physicians’ needs, tasks, and workflows in clinical tools. Patient-centered design concentrates on patients’ needs, experience, and participation in care. The two often meet in the same system.</p>
+</details>
+
+<details>
+  <summary>Can physician-first design be applied to an existing EHR?</summary>
+  <p>Yes. Many EHRs allow changes to note templates, order sets, default views, and alert rules, so you can improve a lot without replacing the system. Where the core EHR can’t be adjusted, custom tools or interface layers can cover the most frequent tasks.</p>
+</details>
+
+<details>
+  <summary>Which physician tasks should an EHR redesign prioritize?</summary>
+  <p>First, pay attention to the tasks doctors repeat most and those that spill into after-hours work, like documentation, inbox management, and common orders. Weigh clinical risk alongside frequency, though: a rare action tied to medication safety can matter more than a regular administrative one.</p>
+</details>
+
+<details>
+  <summary>How can EHR interfaces serve different roles and specialties?</summary>
+  <p>Through role-based views and tailored templates. Each user sees the information and actions they need most, while note templates reflect the type of care they provide. The full patient record remains accessible to everyone who needs it.</p>
+</details>
+
+<details>
+  <summary>How often should physicians be involved in clinical UX testing?</summary>
+  <p>They should participate in early research that maps real workflows; in short usability sessions after each prototype iteration; in follow-up reviews after launch that catch new problems as clinical routines change.</p>
+</details>

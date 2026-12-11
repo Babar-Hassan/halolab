@@ -1,0 +1,6 @@
+{
+  "name": "Halo Lab — Design & Tech Agency",
+  "description": "Design & tech agency helping brands become top 1%. Product design, web design, branding, and full-cycle development.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

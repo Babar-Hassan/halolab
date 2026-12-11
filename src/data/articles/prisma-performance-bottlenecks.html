@@ -1,0 +1,286 @@
+<figure>
+  <img src="/images/blog/prisma-performance-bottlenecks-01.avif" alt="Prisma race condition causing incorrect inventory updates" width="1920" height="1095" loading="lazy" decoding="async">
+  <figcaption>The site still sold items the warehouse had run out of</figcaption>
+</figure>
+
+<p>Online stores may not worry as long as customers come one at a time. The time interval, which is very tiny, between reading and writing the inventory at such a calm pace of platform operation almost never generates problems. But, as we have already mentioned, during a sale there may be so many consumers that what allows us to use the metaphor of an earthquake and the subsequent tsunami begins. And at this moment, that very interval between reading and writing becomes critically important, although in calm weather it could be perceived as a stable given, immune to destructive effects.</p>
+
+<p>We decided to simulate a similar consumer rush in a test using a PostgreSQL database. Typical code errors in Prisma were also tested by us in the recreated functional environment. We want to share these problems with you. But our guide is about something good after all. We described the code that eliminates the problems found. Now read on, and may the coding force be with you.</p>
+
+<h2 id="why-concurrency-exposes-prisma-code">Why concurrency exposes Prisma code</h2>
+
+<p>First, let’s recall or find out that the application accepts all requests through a single line. In online stores, this is a kind of virtual analogy of a cashier who serves all customers. Requests that arrive simultaneously wait for their turn and also for a free connection to the database. In an online environment, the problem with this situation manifests itself in the fact that requests use the same data. In addition, they consume server memory and processor time simultaneously.</p>
+
+<p>Now imagine that one of the requests starts doing something that it actually does not need to do in the first place. For example, loading an excessive amount of data into memory. What will happen? Well, it certainly won’t be good. And if two requests, for example, modify the same record, one of them may save an incorrect warehouse number. The likelihood that this will go unnoticed adds to the trouble.</p>
+
+<p>And here it is appropriate to move on to the classification of bottlenecks. You and we are people, which means we all like to classify. So, what harms an app most often? Here is our answer, not an invention, but a result of our expertise:</p>
+
+<ol>
+  <li><strong>Extra work.</strong> Suppose the code sends a separate query for each record. This happens, and it is not the best practice.</li>
+  <li><strong>Holding resources.</strong> In general, this is normal, but not when it is excessive. A query holds a database connection longer than necessary. This reminds us of a person at the checkout who has paid for their purchases, put the products in a bag, but stopped, pondering the fate of the world. The queue does not move for no good reason.</li>
+  <li><strong>Queries start interfering with each other.</strong> Sorry, there will be nothing new here, and we will once again recall two queries that read the same record. Then each of them makes changes, and the other reads this.</li>
+</ol>
+
+<p>Relying on the average response time is not advisable, as it can be misleading. This is certainly a greeting from Francis Bacon, who lived long ago and did not know what a computer was, but warned against generalizations. To better understand the problem, we will give an example. Let’s say there are 100 queries. 95 of them were completed in a few milliseconds, while 5 took 2–3 seconds each.</p>
+
+<p>What will the average figure indicate in this case? That everything is fine. But some users who have to wait longer for the page they need will disagree with this conclusion. That’s why we took the 95th percentile into account in our test. For reference, this is the time at which 95 out of 100 queries were completed. When this figure is high, some users experience delays.</p>
+
+<h2 id="how-the-benchmark-was-run">How the benchmark was run</h2>
+
+<p>We do not know whether you liked our theory, but our practice is even better. The identified groups of problems were tested empirically. Because assumptions without experimental verification are just words that sometimes have a long way to go before becoming action. We wrote a NestJS app, the code of which we published on <a href="https://github.com/KovalBohdan-0/prisma-bottlenecks">GitHub</a>. For each problem, there are two versions of the code, one incorrect and the other corrected.</p>
+
+<p>Before testing, a special script fills the database. We made up the data, but did not take it from the realm of the wildest fiction. Instead, we aligned it with what a real online store may encounter. In our simulated environment, there were 2,000 users. They wrote 60,000 posts to each other. The catalog contained 100 products and 1,000 orders. Before loading this data, the script completely clears the database, preparing a new Prisma setup. If you have questions about why all this is necessary, that is good, because, firstly, you are properly thinking, and secondly, we have an answer: so that both versions of the code work with the same data set, ensuring their correct comparison.</p>
+
+<p>The fixes gave us a kaleidoscope of results. Some of them saved entire seconds. Others formally delivered the same result, but it was measured in milliseconds. When testing stock, time stopped mattering altogether. Only the number of lost updates during counting mattered.</p>
+
+<p>We measured all the figures in Docker on one ordinary computer. On another computer, the time will be different. But there is still something that can be trusted. We are talking about comparisons within each pair. However, enough of these general statements. We are talking about comparing how much faster the corrected version of the code is than the bad one. And here, the table shows the average next to the time in which 95 out of 100 runs were completed, while the measured result compares the averages:</p>
+
+<div class="article-table"><table>
+  <thead>
+  <tr>
+  <th>Scenario</th>
+  <th>Bad version (avg / p95)</th>
+  <th>Good version (avg / p95)</th>
+  <th>Measured result</th>
+</tr>
+</thead>
+  <tbody>
+  <tr>
+  <td>N+1 queries</td>
+  <td>18,485.65 ms / 20,013.33 ms</td>
+  <td>142.17 ms / 145.6 ms</td>
+  <td>130.02× faster</td>
+</tr>
+  <tr>
+  <td>In-memory sort</td>
+  <td>194.73 ms / 214.53 ms</td>
+  <td>16.52 ms / 20.55 ms</td>
+  <td>11.79× faster</td>
+</tr>
+  <tr>
+  <td>Offset pagination</td>
+  <td>8.35 ms / 8.69 ms</td>
+  <td>2.48 ms / 5.03 ms</td>
+  <td>3.37× faster</td>
+</tr>
+  <tr>
+  <td>Long transactions</td>
+  <td>504.18 ms / 510.94 ms</td>
+  <td>239.33 ms / 251.81 ms</td>
+  <td>2.11× faster</td>
+</tr>
+  <tr>
+  <td>Race condition</td>
+  <td>Stock ended at 197</td>
+  <td>Stock ended at 50</td>
+  <td>147 lost updates</td>
+</tr>
+</tbody>
+</table></div>
+
+<blockquote>A fair comparison of two code versions is possible when they contain the same lines.</blockquote>
+
+<h2 id="1-n-1-queries-one-endpoint-2-001-queries">1. N+1 queries: one endpoint, 2,001 queries</h2>
+
+<p>At the very beginning, our code queried the database for all 2,000 users. Then, in a loop, it went through them one by one. A separate query for their posts was made for each user. We noticed that other developers easily review this kind of code. Each line seems clear and correct on its own, but this beauty is deceptive.</p>
+
+<p>When counting the queries to the database, we discovered a problem: 1 for the users plus 2,000 more, one per user. And this is what it all looked like in our app:</p>
+
+<pre><code>const users = await prisma.user.findMany();
+
+for (const user of users) {
+  const posts = await prisma.post.findMany({
+    where: { authorId: user.id },
+  });
+  results.push({ user, posts });
+}</code></pre>
+
+<p>The more records there are, the worse the consequences of the error. An ordinary page in our test became a proving ground for overloading the database. We had 2,000 users, but 2,001 queries were sent. The result was that the average response time was about 18.5 seconds.</p>
+
+<p>When creating the correct version, we directed our code to Prisma with a request to load users together with their posts. <code>include</code> was used for this purpose. A <code>select</code> ensured that only the fields actually needed were taken:</p>
+
+<pre><code>const usersWithPosts = await prisma.user.findMany({
+  include: {
+    posts: {
+      select: { id: true, title: true, published: true },
+    },
+  },
+});</code></pre>
+
+<p>Our fixes were not in vain. Prisma sent two queries to the database instead of 2,001. The response time dropped to 0.14 seconds. Loading the page with the same data became 130 times faster.</p>
+
+<h2 id="2-race-conditions-that-lose-147-of-150-updates">2. Race conditions that lose 147 of 150 updates</h2>
+
+<p>We mentioned the stock-count code early. Now we are at the point where that very code fails. As our testing revealed, <code>findUnique</code> reads how many items are left. After that, the code subtracts one in its own JavaScript. This is not where it ends, and a separate command writes the new number back to the database. How it happened in our case:</p>
+
+<pre><code>const product = await prisma.product.findUnique({
+  where: { id: productId },
+});
+
+await prisma.product.update({
+  where: { id: productId },
+  data: { stock: product.stock - 1 },
+});</code></pre>
+
+<p>There were 200 items in stock when the test started. 150 customers tried to buy one item each at the same time. There should have been 50 left. But 197 were left. This is how the incorrect code manifested itself. The system did not return any errors, although 147 sales were lost.</p>
+
+<p>In the corrected version of our code, the database itself checked whether the item was still in stock and subtracted one:</p>
+
+<pre><code>await prisma.product.updateMany({
+  where: {
+    id: productId,
+    stock: { gte: 1 },
+  },
+  data: {
+    stock: { decrement: 1 },
+  },
+});</code></pre>
+
+<p>The correct code did not result in lost sales. Our test was repeated under the same conditions for 150 customers. As intended, exactly 50 items remained at the end.</p>
+
+<h2 id="3-a-100-ms-pause-inside-a-transaction">3. A 100 ms pause inside a transaction</h2>
+
+<p>In Prisma, we had the option to group several database operations into a kind of package called a transaction. While a transaction is open, one database connection is maintained. The connection is disconnected only after all the code has been executed. The problem is that the connection would not sit occupied if the transaction contained some slow element unrelated to the database.</p>
+
+<p>In the test, we simulated a slow operation with a 100-millisecond pause:</p>
+
+<pre><code>const sleep = (ms: number) =&gt; new Promise((resolve) =&gt; setTimeout(resolve, ms));
+
+await prisma.$transaction(async (tx) =&gt; {
+  const user = await tx.user.findUnique({
+    where: { id: userId },
+  });
+
+  await sleep(100); // connection held open
+
+  await tx.user.update({
+    where: { id: userId },
+    data: { name: user.name + "-hold" },
+  });
+});</code></pre>
+
+<p>There were 40 operations, with 20 of them in flight at once. Holding the transaction across the pause, the bad version averaged 504.18 ms, and its p95 stayed close at 510.94 ms.</p>
+
+<p>The fixed version waits first and opens the transaction for the write alone:</p>
+
+<pre><code>await sleep(100);
+const newName = `Updated-${Date.now()}`;
+
+await prisma.$transaction(async (tx) =&gt; {
+  await tx.user.update({
+    where: { id: userId },
+    data: { name: newName },
+  });
+});</code></pre>
+
+<p>With the same pause and the same update, it averaged 239.33 ms. The 2.11-fold difference comes from transaction scope alone.</p>
+
+<p>Slower external calls make the line for connections grow longer. Prisma also caps interactive transactions by default, with 2 seconds to get a connection and 5 seconds to finish. Past those limits, the request fails with an error and doesn’t just respond slowly.</p>
+
+<h2 id="4-sorting-60-000-rows-in-javascript-for-a-20-row-page">4. Sorting 60,000 rows in JavaScript for a 20-row page</h2>
+
+<p>On the page where the latest posts were published, we encountered one of the biggest slowdowns. The incorrect version of the code requested the entire posts table at once, and there was no ordering. Then we observed the sorting of records by date in the app’s own code:</p>
+
+<pre><code>const posts = await prisma.post.findMany({
+  select: { id: true, title: true, views: true, createdAt: true },
+});
+
+const sorted = [...posts].sort(
+  (a, b) =&gt; new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
+);</code></pre>
+
+<p>We recorded that all 60,000 posts were sent across the network, taking up the app’s memory. The average came to 194.73 ms.</p>
+
+<p>The corrected code made the database work independently. It sorted the posts by date and kept only the 20 newest ones before sending anything to the app:</p>
+
+<pre><code>const posts = await prisma.post.findMany({
+  orderBy: { createdAt: "desc" },
+  take: 20,
+  select: { id: true, title: true, views: true, createdAt: true },
+});</code></pre>
+
+<p>After the fixes we made, 20 posts were returned to the database. The response time dropped to 0.017 seconds, which is almost a 12-fold speed increase. Our test app did not have a separate field for the post date, which meant the database sorted the entire table, but the speed of this operation grew significantly.</p>
+
+<p>We also noticed that if a page displays only one screen of posts, it can request exactly that screen from the database. If sorting and trimming take place in the database, the remaining 59,980 posts are not transferred across the network and do not take up memory. By the way, the user would not have seen these posts.</p>
+
+<h2 id="5-offset-pagination-slows-down-deep-pages">5. Offset pagination slows down deep pages</h2>
+
+<p>Here we want to begin with an example. Imagine a list of posts divided into pages of 20 posts each. Page 2,501 in our example starts with post number 50,001. With the usual approach, called offset, the database cannot go straight to the mentioned page because it needs to go through all 50,000 posts in sequence:</p>
+
+<pre><code>const skip = (page - 1) * limit;
+
+const posts = await prisma.post.findMany({
+  skip,
+  take: limit,
+  orderBy: { id: "asc" },
+});</code></pre>
+
+<p>For page 2,501, it averaged 8.35 ms.</p>
+
+<p>Cursor-based pagination does not use page numbers. As our expertise shows, with this approach, the app remembers the number of the last post the user has already seen and requests the next 20 posts from the database. We used <code>skip: 1</code> to prevent the last post viewed by the user from being returned again:</p>
+
+<pre><code>const posts = await prisma.post.findMany({
+  take: limit + 1,
+  ...(cursor ? { cursor: { id: cursor }, skip: 1 } : {}),
+  orderBy: { id: "asc" },
+  select: { id: true, title: true, published: true, createdAt: true },
+});
+
+const hasNextPage = posts.length &gt; limit;
+const page = hasNextPage ? posts.slice(0, limit) : posts;
+const nextCursor = hasNextPage ? page[page.length - 1].id : null;</code></pre>
+
+<p>In our case, the code requested 21 posts from the database instead of 20. The next page appears if the 21st post is returned. If this does not happen, this is the last page. With the cursor approach, those 20 posts, starting with number 50,001, were returned in approximately 0.0025 seconds, which is an increase of more than 3 times. In milliseconds, we encountered the smallest speed increase out of the five possible ones. But with the offset method, the deeper the page, the more posts the database needs to go through, which guarantees a slowdown.</p>
+
+<p>We should also clarify that cursors have their own limitations. For example, you will not be able to jump straight to page 40, as the <a href="https://www.prisma.io/docs/orm/v7/prisma-client/queries/pagination">Prisma pagination docs point out</a>. Also, posts must be sorted by a field. Here, each value should be unique and follow a sequence.</p>
+
+<p>You need cursor for infinite-scrolling feeds and data streams for other apps. The offset approach is better for an admin panel with numbered page links, but only if users rarely navigate to very distant pages.</p>
+
+<blockquote>In a feed sorted newest first, offset pages can show the same post twice when fresh posts arrive between two requests.</blockquote>
+
+<h2 id="what-the-benchmark-didnt-confirm">What the benchmark didn’t confirm</h2>
+
+<p>Awaiting four <code>count()</code> queries in turn took 11.22 ms on average. <code>Promise.all</code> brought that to 8.54 ms, a modest gain that came with a bumpier tail, since p95 reached 32 ms. The pattern remains sound for independent queries. With queries this fast, it simply has little time to save.</p>
+
+<p>In the WHERE test, the version written to benefit from an index ran slower than the one without. Typical runs of the two stayed close, at about 4 ms and 2.5 ms. A p95 near 98 ms stretched its average far past the other. With a query this light, the index has nothing to win, and the example needs a heavier one.</p>
+
+<p>The large <code>createMany</code> test inserted 70,000 rows in both versions. Batching made it 1.37 times faster, though the unbatched insert didn’t fail either, despite PostgreSQL’s limit of 65,535 bind parameters per query.</p>
+
+<p>Numbers for the three cases, with the conclusion each one supports:</p>
+
+<div class="article-table"><table>
+  <thead>
+  <tr>
+  <th>Scenario</th>
+  <th>Bad version (avg)</th>
+  <th>Good version (avg)</th>
+  <th>What we learned</th>
+</tr>
+</thead>
+  <tbody>
+  <tr>
+  <td>Sequential await</td>
+  <td>11.22 ms</td>
+  <td>8.54 ms</td>
+  <td>Correct fix, modest gain</td>
+</tr>
+  <tr>
+  <td>Indexed WHERE</td>
+  <td>4.81 ms</td>
+  <td>22.91 ms</td>
+  <td>Example needs a different query</td>
+</tr>
+  <tr>
+  <td>Max parameters</td>
+  <td>3,254.69 ms</td>
+  <td>2,367.08 ms</td>
+  <td>Batching helped, no hard failure</td>
+</tr>
+</tbody>
+</table></div>
+
+<p>Alarming claims about Prisma are easy to write. Ours had to survive the numbers first.</p>
+
+<h2 id="bigger-servers-wont-fix-prisma-code">Bigger servers won’t fix Prisma code</h2>
+
+<p>In our test, each fix took a few lines of code. As you noticed, <a href="https://www.halo-lab.com/blog/vertical-vs-horizontal-scaling">a more powerful server</a> or <a href="https://www.halo-lab.com/blog/orm-vs-query-builder-vs-raw-sql">a different ORM</a> was not needed. But the cost of the error is high. The 147 lost updates would have occurred on any computer because the error was in the order. How the code reads and writes data turned out to be the most important thing in our analysis. And finally, we would like to give some advice. If you are looking for an effective way to identify similar problems, consider <a href="https://www.halo-lab.com/services/development/qa-testing">QA testing</a> to detect performance issues before the expected influx of customers.</p>

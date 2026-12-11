@@ -1,0 +1,417 @@
+[
+  {
+    "category": "About Halo Lab",
+    "items": [
+      {
+        "id": "what-is-halo-lab",
+        "question": "What is Halo Lab?",
+        "answer": "<p>A design and development agency that has been building brands, websites, and digital products for 13 years. Our 120+ specialists have proven expertise in SaaS, fintech, and healthcare and work with companies at every stage of growth.</p>"
+      },
+      {
+        "id": "what-makes-you-different-from-other-agencies",
+        "question": "What makes you different from other agencies?",
+        "answer": "<p>Three things, mostly. Strategy, design, and engineering sit in one team, so nothing gets lost between vendors. Every project is custom, with no templates. And clients tend to stay: 78% of our clients in Europe and North America come back for more work.</p>"
+      },
+      {
+        "id": "what-services-do-you-offer",
+        "question": "What services do you offer?",
+        "answer": "<p>Our core services are branding, UI/UX and product design, websites, and web and mobile development. We also offer product discovery, MVP builds, design systems, UX audits, CMS, cloud, API, and AI integration, plus dedicated teams for longer engagements.</p>"
+      },
+      {
+        "id": "what-types-of-companies-do-you-work-with",
+        "question": "What types of companies do you work with?",
+        "answer": "<p>Our clients range from startups preparing for their first launch to scale-ups entering new markets and established companies whose brand or product no longer reflects where they’re headed.</p>"
+      },
+      {
+        "id": "what-types-of-projects-do-you-take-on",
+        "question": "What types of projects do you take on?",
+        "answer": "<p>Anything from a UX audit or a single landing page to a brand, website, and an end-to-end product. Some clients bring us one task; others keep a dedicated team with us for the long term.</p>"
+      },
+      {
+        "id": "what-industries-have-you-worked-in",
+        "question": "What industries have you worked in?",
+        "answer": "<p>Our experience spans healthcare, fintech, education, transportation and logistics, Web3, AI and machine learning, real estate, and SaaS. We’ve built 500+ digital products across several of these sectors, including 100+ health and wellness projects.</p>"
+      },
+      {
+        "id": "do-you-work-with-clients-in-the-us-and-internationally",
+        "question": "Do you work with clients in the US and internationally?",
+        "answer": "<p>We do. Our offices are in Boston and Warsaw, and we work with companies across North America, Europe, the Middle East, and Australia.</p>"
+      },
+      {
+        "id": "where-can-i-see-examples-of-your-work-and-results",
+        "question": "Where can I see examples of your work and results?",
+        "answer": "<p>Our <a href=\"/projects\">projects page</a> holds published case studies, each describing the challenge, what we did, and the outcome. For independent feedback, see our 4.9 rating on Clutch, based on 100+ client reviews.</p>"
+      },
+      {
+        "id": "what-expertise-does-your-team-bring-to-projects",
+        "question": "What expertise does your team bring to projects?",
+        "answer": "<p>We’re a design and technology agency bringing together product design, software development, and AI expertise. Our designers and researchers cover product strategy, UX/UI design, branding, and visual identity. Meanwhile, our development teams build web and mobile applications, backend systems, and custom software, supported by QA specialists and project managers. We also integrate AI workflows into our processes and develop our own AI products to support teams and improve how they work.</p>"
+      }
+    ]
+  },
+  {
+    "category": "Process and Collaboration",
+    "items": [
+      {
+        "id": "how-do-we-get-started",
+        "question": "How do we get started?",
+        "answer": "<p>Fill in the <a href=\"/contacts\">contact form</a> or email <a href=\"mailto:inquiry@halo-lab.com\">inquiry@halo-lab.com</a>. We reply within 24 hours and set up an introductory call. Once the scope and timeline are agreed, work can usually begin within 3–7 business days.</p>"
+      },
+      {
+        "id": "what-does-your-typical-project-process-look-like",
+        "question": "What does your typical project process look like?",
+        "answer": "<p>Discovery comes first, followed by design, development, and testing, with a review that closes each stage before the next begins. The exact workflow depends on the service. A branding project, for example, moves from workshops to guidelines in five stages.</p>"
+      },
+      {
+        "id": "how-long-does-a-typical-project-take",
+        "question": "How long does a typical project take?",
+        "answer": "<p>A UX audit takes about two weeks, a product discovery sprint one to two, a brand identity around eight weeks, and an MVP about five to seven weeks. Larger builds take longer, and we confirm the schedule after our introductory call.</p>"
+      },
+      {
+        "id": "who-will-we-work-with-during-the-project",
+        "question": "Who will we work with during the project?",
+        "answer": "<p>A project manager is your main point of contact and keeps decisions moving. They bring in the designers and engineers on your project whenever a decision needs them.</p>"
+      },
+      {
+        "id": "how-do-you-communicate-and-share-project-updates",
+        "question": "How do you communicate and share project updates?",
+        "answer": "<p>Usually in Slack, with regular calls at agreed intervals. Designs are shared in Figma for review, and your project manager keeps priorities, tasks, and deadlines up to date as the project moves.</p>"
+      },
+      {
+        "id": "how-do-you-handle-feedback-and-revisions",
+        "question": "How do you handle feedback and revisions?",
+        "answer": "<p>We review the work together at the end of each stage and agree on any changes before moving forward. This makes revisions easier to manage and avoids costly changes later. To keep things moving, we ask clients to bring their feedback together in one set of comments per review.</p>"
+      },
+      {
+        "id": "what-happens-if-project-requirements-change",
+        "question": "What happens if project requirements change?",
+        "answer": "<p>We plan for it. Work runs in short sprints, so features can be reprioritized, flows adjusted, or items moved to a later release. If a change affects the budget or timeline, you hear about it before anything happens.</p>"
+      },
+      {
+        "id": "can-a-project-be-divided-into-phases",
+        "question": "Can a project be divided into phases?",
+        "answer": "<p>Yes, and it is often the safer route. A website can launch with its key pages first, and a product can start as an MVP before the full build. Our specialists outline milestones and estimates for each phase.</p>"
+      },
+      {
+        "id": "can-you-collaborate-with-our-in-house-team",
+        "question": "Can you collaborate with our in-house team?",
+        "answer": "<p>Absolutely. Our specialists can join your tools and rituals as an extension of your team, or deliver documented designs your developers build from. Many clients keep their own designers or engineers and bring us in for specific skills.</p>"
+      },
+      {
+        "id": "can-you-take-over-an-existing-project",
+        "question": "Can you take over an existing project?",
+        "answer": "<p>We can. This process begins with reviewing what is already there, including code, designs, and documentation, then we agree on what to keep and what to fix. </p>"
+      }
+    ]
+  },
+  {
+    "category": "Pricing",
+    "items": [
+      {
+        "id": "how-much-does-a-project-cost",
+        "question": "How much does a project cost?",
+        "answer": "<p>That depends on what you need. A logo refresh costs far less than a multi-platform product with integrations. For a quick figure, try <a href=\"/pricing\">our pricing calculator</a>. If you need a more detailed quote, we can provide it after an introductory call.</p>"
+      },
+      {
+        "id": "do-you-offer-fixed-price-or-hourly-pricing",
+        "question": "Do you offer fixed-price or hourly pricing?",
+        "answer": "<p>Both. Well-defined work, such as a logo or a landing page, suits a fixed price. Evolving products usually run on time and materials or with a dedicated team billed monthly.</p>"
+      },
+      {
+        "id": "what-is-the-minimum-project-budget",
+        "question": "What is the minimum project budget?",
+        "answer": "<p>The budget options in our contact form start at $10,000–20,000, a realistic range for a focused first project. Larger engagements grow with the scope.</p>"
+      },
+      {
+        "id": "what-information-helps-you-prepare-an-estimate",
+        "question": "What information helps you prepare an estimate?",
+        "answer": "<p>It helps to know what you’re looking to build, who it’s for, which platforms you have in mind, and what features or integrations you’ll need. Your expected timeline and budget are useful, too. If you already have a brief, designs, or examples of products you like, feel free to share them.</p>"
+      },
+      {
+        "id": "which-factors-have-the-biggest-effect-on-project-cost",
+        "question": "Which factors have the biggest effect on project cost?",
+        "answer": "<p>Four drive most of it: the number of platforms, the complexity of the functionality, how many features or pages you need, and how custom the design must be. Integrations and tight deadlines add to it too.</p>"
+      },
+      {
+        "id": "can-we-prioritize-the-scope-around-a-fixed-budget",
+        "question": "Can we prioritize the scope around a fixed budget?",
+        "answer": "<p>Yes. Tell us the budget up front, and we will suggest what fits: core features first, extras for later phases. This is how MVP scopes are usually set.</p>"
+      },
+      {
+        "id": "how-do-you-ensure-transparent-project-pricing",
+        "question": "How do you ensure transparent project pricing?",
+        "answer": "<p>Every estimate breaks the work into milestones and deliverables, so you can see what each part costs. You approve a financial plan before work starts, and any change comes with a revised cost for your approval.</p>"
+      },
+      {
+        "id": "are-third-party-and-hosting-costs-part-of-the-project-price",
+        "question": "Are third-party and hosting costs part of the project price?",
+        "answer": "<p>Not usually. You pay for fonts, stock assets, plugins, CMS plans, and hosting directly, so the accounts stay in your name. We list them in the estimate so they never come as a surprise.</p>"
+      },
+      {
+        "id": "how-should-we-budget-for-changes-after-launch",
+        "question": "How should we budget for changes after launch?",
+        "answer": "<p>Treat it as an ongoing line rather than a one-off. After launch, we handle bug fixes, performance improvements, small updates, and further optimization, either on request or with a team that stays on after release.</p>"
+      },
+      {
+        "id": "can-we-get-a-quote-before-defining-all-requirements",
+        "question": "Can we get a quote before defining all requirements?",
+        "answer": "<p>Not a precise one. Early on, you get a range based on what is known. During a short discovery phase, we clarify assumptions, agree on requirements, and refine the estimate.</p>"
+      },
+      {
+        "id": "how-do-revisions-affect-a-project-budget",
+        "question": "How do revisions affect a project budget?",
+        "answer": "<p>Revisions within an agreed stage are part of the plan. Changes that reopen approved work or add new pages and features are estimated separately, and we confirm them with you first.</p>"
+      },
+      {
+        "id": "what-are-your-payment-terms",
+        "question": "What are your payment terms?",
+        "answer": "<p>We don’t have a standard price list, and each estimate depends on your scope, features, platforms, and how much custom design the project needs.</p>\n<p>At Halo Lab, billing follows the type of work. Design and development projects are paid per milestone, with each payment tied to a specific deliverable. Branding projects have a fixed cost set upfront, while dedicated teams are billed monthly. We can lead the whole build, add specialists to your team, or deliver a defined scope. After a short discovery call, our specialists will recommend the best fit and send a tailored estimate. </p>"
+      }
+    ]
+  },
+  {
+    "category": "Branding",
+    "items": [
+      {
+        "id": "what-is-included-in-your-branding-services",
+        "question": "What is included in your branding services?",
+        "answer": "<p>Our branding services cover brand strategy, visual identity, and brand implementation. This includes defining your positioning, audience, and messaging; developing a name, logo, typography, color palette, imagery, and tone of voice; and creating brand guidelines. We can also apply the new identity across your website, product, and sales materials.</p>"
+      },
+      {
+        "id": "what-do-you-need-from-us-to-start-a-branding-project",
+        "question": "What do you need from us to start a branding project?",
+        "answer": "<p>A kickoff call and access to the people who make decisions. Anything you already have helps: current logo files, guidelines, presentations, customer research, and a sense of where the business is heading.</p>"
+      },
+      {
+        "id": "do-you-provide-logo-design-without-a-complete-rebrand",
+        "question": "Do you provide logo design without a complete rebrand?",
+        "answer": "<p>Yes, as a standalone project. We can design a new logo or refine your current one. It works best when your positioning is already clear, since the logo has to express it.</p>"
+      },
+      {
+        "id": "how-long-does-a-branding-project-take",
+        "question": "How long does a branding project take?",
+        "answer": "<p>Around eight weeks from the first workshop to a launch-ready brand system. Naming or several markets extend that, while a focused refresh can be quicker.</p>"
+      },
+      {
+        "id": "how-do-we-choose-between-a-refresh-and-a-rebrand",
+        "question": "How do we choose between a refresh and a rebrand?",
+        "answer": "<p>Ask whether your positioning still holds. If it does and only the look feels dated, a refresh is enough. If your audience, offer, or market has changed, you likely need a full rebrand, and discovery will confirm which.</p>"
+      },
+      {
+        "id": "will-we-receive-brand-guidelines-after-the-project",
+        "question": "Will we receive brand guidelines after the project?",
+        "answer": "<p>Yes. Every full identity project ends with guidelines. They show how to use the logo, colors, typography, imagery, and tone of voice, with real examples, so your team and partners apply the brand consistently.</p>"
+      },
+      {
+        "id": "can-one-brand-system-work-across-web-and-digital-products",
+        "question": "Can one brand system work across web and digital products?",
+        "answer": "<p>Yes. Our branding, web, and product teams work together, and we test the identity on real web pages and app screens before finalizing it. Product screens need extra rules for contrast, states, and components, though.</p>"
+      },
+      {
+        "id": "how-do-you-present-branding-concepts-and-handle-feedback",
+        "question": "How do you present branding concepts and handle feedback?",
+        "answer": "<p>We show two or three creative directions, each tied back to the strategy. You choose one, we refine it with your comments, and the full identity is built on it.</p>"
+      },
+      {
+        "id": "can-you-work-with-our-existing-brand-identity",
+        "question": "Can you work with our existing brand identity?",
+        "answer": "<p>Of course. We can extend your current identity to new channels, fill gaps in the guidelines, or adapt it for a digital product, keeping what customers already recognize.</p>"
+      },
+      {
+        "id": "what-branding-files-and-assets-will-we-receive",
+        "question": "What branding files and assets will we receive?",
+        "answer": "<p>The logo in every version and format, color and typography specs, brand guidelines, and editable source files. Depending on the project, you may also get presentation and social media templates, icons, illustrations, and a brand kit.</p>"
+      }
+    ]
+  },
+  {
+    "category": "Web Design",
+    "items": [
+      {
+        "id": "what-is-included-in-your-web-design-services",
+        "question": "What is included in your web design services?",
+        "answer": "<p>Our web design services cover strategy, structure, design, build, and launch. We define goals, audiences, and page structure, create wireframes, and design a responsive UI for every screen size. Our team then builds the site, connects it to your content and business tools, tests it, and supports it after launch.</p>"
+      },
+      {
+        "id": "can-you-design-a-website-around-our-existing-brand",
+        "question": "Can you design a website around our existing brand?",
+        "answer": "<p>Yes. We work from your existing brand guidelines and assets, including colors, fonts, and tone of voice, and apply them consistently across every page type. If your brand doesn’t yet cover everything a website needs, our team can define a basic visual language or evolve your identity during the design process.</p>"
+      },
+      {
+        "id": "can-you-design-our-website-as-part-of-a-branding-project",
+        "question": "Can you design our website as part of a branding project?",
+        "answer": "<p>Yes. Our branding and web teams work together, so the new identity is applied directly to your site. We scope the website as its own phase after the identity is approved. This way, the brand is settled before any pages are designed, and the site launches with the same identity as the rest of your brand.</p>"
+      },
+      {
+        "id": "can-you-redesign-our-existing-website",
+        "question": "Can you redesign our existing website?",
+        "answer": "<p>Of course. A redesign starts with an audit of your current site’s UX, content, performance, analytics, and search visibility to decide what to keep and what to fix first. Useful content can be carried over, redirects are tested before launch, and the work can run in stages, so your site stays live during the transition.</p>"
+      },
+      {
+        "id": "can-you-help-us-plan-our-website-structure-and-pages",
+        "question": "Can you help us plan our website structure and pages?",
+        "answer": "<p>Planning is the first step of our process. We align your business goals, audiences, content, and features into a page architecture, then create wireframes for layouts, content hierarchy, and key interactions before visual design starts. You can come to us even without a clear site structure in mind.</p>"
+      },
+      {
+        "id": "what-do-you-need-from-us-to-start-a-website-project",
+        "question": "What do you need from us to start a website project?",
+        "answer": "<p>We start with a call about your goals, audience, and budget. After that, it helps to share your brand assets and guidelines, any existing content, and the tools you use, such as your CRM or analytics, so our team can plan integrations. </p>"
+      },
+      {
+        "id": "do-we-need-finished-website-copy-before-design-begins",
+        "question": "Do we need finished website copy before design begins?",
+        "answer": "<p>No. If you already have copy, it goes straight into the design. If not, we can clarify your messaging, write or refine the text, and organize content around the questions your visitors ask. Writing runs alongside design, with layouts built around real content rather than placeholder text. </p>"
+      },
+      {
+        "id": "will-our-website-be-designed-for-mobile-and-tablet-devices",
+        "question": "Will our website be designed for mobile and tablet devices?",
+        "answer": "<p>Yes. We design responsive websites that adapt their layouts to desktop, tablet, and mobile screens. One design covers all of these sizes, without a separate mobile version. Before launch, our QA team checks how each page behaves on different screens, along with content, forms, and tracking. </p>"
+      },
+      {
+        "id": "can-you-design-a-website-for-our-existing-cms",
+        "question": "Can you design a website for our existing CMS?",
+        "answer": "<p>Yes. We are a Pro Partner for Webflow, Prismic, and Sanity and also work with WordPress, Strapi, Contentful, and custom-built systems, adapting the approach to your existing setup. New pages are connected to the CMS, letting your team update text, images, and blog posts without a developer. </p>"
+      },
+      {
+        "id": "do-you-consider-accessibility-when-designing-websites",
+        "question": "Do you consider accessibility when designing websites?",
+        "answer": "<p>Yes. Accessibility is part of how we design websites: layouts follow WCAG standards and are checked in QA before launch. For a deeper review, you can also order an accessibility audit against WCAG 2.2, targeting Level AA by default and covering color contrast, keyboard and focus states, and screen reader support. </p>"
+      },
+      {
+        "id": "do-you-provide-both-website-design-and-development",
+        "question": "Do you provide both website design and development?",
+        "answer": "<p>Yes. Our in-house design and development teams work together at every stage. We build websites in Webflow or WordPress, or as headless setups on Prismic or Sanity with frameworks like Next.js and React, depending on your content and integration needs.</p>"
+      },
+      {
+        "id": "do-you-consider-seo-when-designing-websites",
+        "question": "Do you consider SEO when designing websites?",
+        "answer": "<p>SEO is part of our planning stage, with a clean page structure, editable metadata, and fast-loading pages. In redesigns, redirects and structured content are also handled to help protect existing rankings. After launch, our team can stay on for SEO and analytics.</p>"
+      }
+    ]
+  },
+  {
+    "category": "Product design",
+    "items": [
+      {
+        "id": "can-you-apply-our-existing-brand-identity-to-a-digital-product",
+        "question": "Can you apply our existing brand identity to a digital product?",
+        "answer": "<p>Yes. We adapt your existing identity into product foundations, making your colors, typography, and visual style work across interfaces, states, and components. Any changes made along the way are documented, and a shared design system keeps the brand consistent in both design files and code as new features are added.</p>"
+      },
+      {
+        "id": "can-we-start-with-a-specific-product-challenge",
+        "question": "Can we start with a specific product challenge?",
+        "answer": "<p>Yes. You don’t need a full engagement to work with us. An audit<strong>,</strong> a redesign, or a design system can be taken on its own, and smaller projects can focus on specific features or user flows. We agree on the scope with you first and then focus the work on the problem your product needs to solve. </p>"
+      },
+      {
+        "id": "when-is-a-ux-audit-a-useful-starting-point",
+        "question": "When is a UX audit a useful starting point?",
+        "answer": "<p>A UX audit is useful if engagement, conversion, retention, or feature adoption is below expectations; key flows confuse users; or new features add inconsistent patterns. You get a report that ranks findings by impact, with each fix linked to the friction it addresses and the outcome it should improve.</p>"
+      },
+      {
+        "id": "can-you-help-us-define-and-prioritize-an-mvp",
+        "question": "Can you help us define and prioritize an MVP?",
+        "answer": "<p>Absolutely. In discovery, we align business goals, audience needs, risks, and success criteria, then narrow the MVP down to the features that matter most. Our team maps core user journeys and tests an interactive prototype with real users, which reduces costly uncertainty before any code is written.</p>"
+      },
+      {
+        "id": "do-you-create-design-systems-for-digital-products",
+        "question": "Do you create design systems for digital products?",
+        "answer": "<p>Yes. We build design systems with components, tokens, and guidelines that keep your product consistent as new features and screens are added. It can be part of a full product design project or a separate service, and it comes with documentation your designers and developers can work from on their own.</p>"
+      },
+      {
+        "id": "do-you-create-interactive-prototypes-before-development",
+        "question": "Do you create interactive prototypes before development?",
+        "answer": "<p>Yes. Our team starts with wireframes to test the structure, then creates clickable prototypes for real users to validate key flows early. Feedback from these tests helps decide what to build, cut, or postpone, and your engineering team starts work with flows that have already been tested.</p>"
+      },
+      {
+        "id": "can-you-redesign-an-existing-saas-platform-or-mobile-app",
+        "question": "Can you redesign an existing SaaS platform or mobile app?",
+        "answer": "<p>Yes. We redesign SaaS platforms, web apps, and mobile products with dated UX, broken flows from new features, or rising churn. The work covers research, design, prototyping, and testing, in close collaboration with your development team. A comprehensive<a href=\"/services/design/web-redesign\"> </a><a href=\"/services/design/web-redesign\">redesign</a> takes about six weeks, depending on scope. </p>"
+      },
+      {
+        "id": "can-you-update-a-product-without-reworking-every-screen",
+        "question": "Can you update a product without reworking every screen?",
+        "answer": "<p>Yes, not every product needs a full redesign. We can target one feature or journey at a time. An audit is a good start: it shows where users get stuck and which fixes to make first, so the work goes where it matters most.</p>"
+      },
+      {
+        "id": "how-do-you-prepare-designs-for-developer-handoff",
+        "question": "How do you prepare designs for developer handoff?",
+        "answer": "<p>Your developers receive Figma files with reusable components, UI states, responsive layouts, and specifications they need to implement the designs. Interactive prototypes and design system documentation help clarify how the interface should work. We also stay involved during development, reviewing builds and resolving design questions as they come up.</p>"
+      },
+      {
+        "id": "how-do-you-measure-the-success-of-a-product-redesign",
+        "question": "How do you measure the success of a product redesign?",
+        "answer": "<p>We measure success with post-launch metrics: engagement, retention, task completion rate, user satisfaction, and feature adoption. We can track these after launch, run further usability tests, and collect user feedback to show what changed. </p>"
+      },
+      {
+        "id": "do-you-provide-both-ux-and-ui-design-services",
+        "question": "Do you provide both UX and UI design services?",
+        "answer": "<p>Both, in one process. UX covers research, structure, user flows, and usability, while UI covers the visual language, interactions, and screen design. We handle both, covering discovery, wireframes, prototypes, UI design, and a design system, so the logic behind each screen and its interface are developed together.</p>"
+      }
+    ]
+  },
+  {
+    "category": "Development",
+    "items": [
+      {
+        "id": "can-halo-lab-help-with-development-as-well-as-design",
+        "question": "Can Halo Lab help with development as well as design?",
+        "answer": "<p>Yes. Our design and engineering teams work together through discovery, build, and post-launch support. Websites, web apps, SaaS platforms, and mobile apps are all in scope, with one team responsible for the result.</p>"
+      },
+      {
+        "id": "what-do-you-need-from-us-to-estimate-a-development-project",
+        "question": "What do you need from us to estimate a development project?",
+        "answer": "<p>Tell us what the product should do, who will use it, and what budget range you have in mind. Designs, a codebase, or tools it must connect to also help. In a short discovery phase, we clarify user needs, requirements, constraints, and technical feasibility, then define the scope, timeline, and budget before development begins. </p>"
+      },
+      {
+        "id": "can-development-start-from-designs-prepared-by-another-team",
+        "question": "Can development start from designs prepared by another team?",
+        "answer": "<p>Yes. We can build the frontend from designs prepared by another team. Developers match components to the Figma specs, implement design tokens in code, and follow any motion specs provided for interactions. Architecture and the API contract are agreed before the build starts, and the interface is developed against your approved files.</p>"
+      },
+      {
+        "id": "what-technologies-and-frameworks-do-you-work-with",
+        "question": "What technologies and frameworks do you work with?",
+        "answer": "<p>Our core stack includes React, Next.js, Vue, and React Native on the frontend, Node.js, NestJS, and Python on the backend, PostgreSQL and MongoDB for data, REST and GraphQL APIs, and AWS or GCP for infrastructure. We also build on Webflow, Sanity, and Prismic, and choose the exact stack to fit your requirements.</p>"
+      },
+      {
+        "id": "can-you-take-over-an-existing-development-project",
+        "question": "Can you take over an existing development project?",
+        "answer": "<p>Yes. We first review the codebase, covering architecture, dependencies, test coverage gaps, and risk areas. Based on the findings, we agree on next steps with your team, add missing tests, and document the system. A full rewrite is considered only when the code can’t be improved safely in parts. </p>"
+      },
+      {
+        "id": "can-you-scale-or-modernize-an-existing-application",
+        "question": "Can you scale or modernize an existing application?",
+        "answer": "<p>Yes. We begin with a codebase audit and agree on a target architecture with your engineers. Migration then happens module by module, each with automated tests and a rollback path, and the product can stay live along the way. Where needed, the work also covers framework upgrades, database migration, and CI/CD setup. </p>"
+      },
+      {
+        "id": "can-you-connect-our-website-or-app-to-external-systems",
+        "question": "Can you connect our website or app to external systems?",
+        "answer": "<p>Yes. We connect websites and applications to CRMs, analytics, payments, authentication, and communication tools, including HubSpot, Salesforce, Google Analytics, Stripe, Auth0, and Twilio. Integration requirements are assessed during planning, and each connection is tested before launch, including error handling. </p>"
+      },
+      {
+        "id": "how-do-you-handle-testing-and-quality-assurance",
+        "question": "How do you handle testing and quality assurance?",
+        "answer": "<p>We write unit, integration, and end-to-end tests while features are being built, and CI runs them on every pull request before code is merged. Ahead of release, QA engineers check the product manually across browsers and devices, run regression and performance checks, and validate everything on staging. </p>"
+      },
+      {
+        "id": "how-do-you-approach-security-and-data-protection",
+        "question": "How do you approach security and data protection?",
+        "answer": "<p>Our engineers follow secure coding practices, encrypt data in transfer, set up role-based access, keep dependencies updated, and test regularly. For products in regulated fields such as healthcare, we design the architecture with requirements like HIPAA in mind. </p>"
+      },
+      {
+        "id": "how-do-you-prepare-a-website-or-application-for-launch",
+        "question": "How do you prepare a website or application for launch?",
+        "answer": "<p>Before the first production release, we set up CI/CD pipelines, environments, cloud infrastructure, monitoring, and alerting. User flows, performance, responsiveness, security, and integrations are then checked on staging. Once the product is live, our team tracks performance and supports further optimization. </p>"
+      },
+      {
+        "id": "do-we-own-the-source-code-after-development",
+        "question": "Do we own the source code after development?",
+        "answer": "<p>Yes, the code is yours. At handoff, you receive it with architecture documentation, API references, and runbooks, plus a walkthrough of the system. This way, your engineers can maintain and extend the product on their own, without having to reverse-engineer how it works.</p>"
+      },
+      {
+        "id": "do-you-provide-ongoing-maintenance-and-support-after-launch",
+        "question": "Do you provide ongoing maintenance and support after launch?",
+        "answer": "<p>After launch, we offer ongoing development retainers covering new features, bug fixes, performance improvements, and platform evolution, so your product stays stable as new releases go out.</p>"
+      }
+    ]
+  }
+]

@@ -1,0 +1,474 @@
+<figure>
+  <img src="/images/blog/healthcare-app-security-compliance-01.avif" alt="HIPAA-compliant healthcare app data flow" width="1920" height="1095" loading="lazy" decoding="async">
+  <figcaption>Records must pass consent, encryption, and BAA checkpoints</figcaption>
+</figure>
+
+<p>Whichever regulations apply, you’ll still need to encrypt data, control access, keep audit logs, and run a documented risk analysis. So, what is the right approach to healthcare app security and compliance? We cover that below.</p>
+
+<h2 id="why-healthcare-apps-need-stronger-security-than-other-apps">Why healthcare apps need stronger security than other apps</h2>
+
+<p>Before adapting your app to security and compliance requirements, you first need to understand whether the data you collect is actually protected health information. What counts as protected health information? Under <a href="https://www.hhs.gov/hipaa/for-professionals/special-topics/de-identification/index.html">HIPAA</a>, protected health information, or PHI, is health data that identifies a person and is created or handled by a provider, health plan, or clearinghouse or its business associate. In an app, that includes:</p>
+
+<ul>
+  <li>diagnoses;</li>
+  <li>lab results;</li>
+  <li>prescriptions;</li>
+  <li>consultation times;</li>
+  <li>device identifiers;</li>
+  <li>IP addresses;</li>
+  <li>photos tied to care.</li>
+</ul>
+
+<p>But if you deal with some health data, the word “health” in its description doesn’t automatically make it PHI. Say you create a simple fitness app that collects information about a consumer’s pulse and sleep. Will you need to make it HIPAA compliant? Only if you build it for, or on behalf of, a provider or health plan. Until then, the data it gathers isn’t PHI.</p>
+
+<p>Once the collected data qualifies as PHI, you need to take into account many more details than with the simple fitness app from our example, and here are a few reasons why.</p>
+
+<h3>Many connections result in higher attack risk</h3>
+
+<p>A typical health app connects to EHR systems, labs, pharmacies, wearables, payment providers, and analytics tools. The more connections there are, the higher the chance hackers can get access to PHI.</p>
+
+<p>In <a href="https://www.halo-lab.com/healthcare/app-development">healthcare app development</a>, an engineering team should plan for this from the beginning. This applies to <a href="https://www.halo-lab.com/healthcare/patient-app-development">patient-centric app development</a> and apps designed for clinicians and other healthcare professionals alike.</p>
+
+<h3>Data leaks and errors affect patient safety</h3>
+
+<p>In any industry, a breach costs money and reputation. In healthcare, tampered dosage data or an unavailable system during treatment can directly affect care. That’s why, when engineering a healthcare app, you need to consider not only confidentiality issues. Availability and integrity must also be among your top concerns.</p>
+
+<blockquote>A healthcare app must give the right person access to accurate data at the right time, as a patient’s health may depend on it.</blockquote>
+
+<h3>Trust is a business asset for health apps</h3>
+
+<p>Documented security policies and procedures can help healthcare companies pass potential clients’ vendor assessments and avoid delays during contract negotiations. Hospitals, insurers, and enterprise buyers often screen vendors as part of their procurement process, and in our experience, security documentation is among the first things they ask for.</p>
+
+<h2 id="key-healthcare-app-regulations-and-standards-by-region">Key healthcare app regulations and standards by region</h2>
+
+<p>There isn’t a single universal regulation that can guarantee your app’s compliance everywhere in the world. But once you’ve identified your target market, these are the standards you might need to account for:</p>
+
+<div class="article-table"><table>
+  <thead>
+  <tr>
+  <th>Regulation</th>
+  <th>Region</th>
+  <th>Who it applies to</th>
+  <th>Main requirements for apps</th>
+</tr>
+</thead>
+  <tbody>
+  <tr>
+  <td><strong>HIPAA + HITECH</strong></td>
+  <td>US</td>
+  <td>Covered entities and their business associates</td>
+  <td>Administrative, physical, and technical safeguards for PHI; BAAs; breach notification</td>
+</tr>
+  <tr>
+  <td><strong>FTC Health Breach Notification Rule</strong></td>
+  <td>US</td>
+  <td>Health apps and other personal health record vendors not covered by HIPAA</td>
+  <td>Notify users, the FTC, and sometimes the media about breaches (unauthorized disclosures, too)</td>
+</tr>
+  <tr>
+  <td><strong>State laws (e.g., Washington’s My Health My Data Act)</strong></td>
+  <td>US</td>
+  <td>Consumer health data beyond HIPAA’s scope</td>
+  <td>Consent before collecting or sharing health data; deletion rights</td>
+</tr>
+  <tr>
+  <td><strong>GDPR</strong></td>
+  <td>EU</td>
+  <td>Any app processing personal data of people in the EU</td>
+  <td>Health data as a special category; lawful basis plus explicit consent or another Article 9 condition; DPIA where required</td>
+</tr>
+  <tr>
+  <td><strong>UK GDPR + NHS DSPT / DTAC</strong></td>
+  <td>UK</td>
+  <td>Apps processing UK personal data; digital tools used in the NHS</td>
+  <td>Same core principles as GDPR; DSPT self-assessment and DTAC for NHS deployment</td>
+</tr>
+  <tr>
+  <td><strong>PIPEDA + provincial laws</strong></td>
+  <td>Canada</td>
+  <td>Private-sector organizations handling personal data</td>
+  <td>Consent, safeguards, breach reporting; provincial health privacy laws (e.g., Ontario’s PHIPA) may apply instead</td>
+</tr>
+  <tr>
+  <td><strong>ISO 27001/27799, SOC 2, HITRUST</strong></td>
+  <td>Global</td>
+  <td>Organizations seeking certification or attestation (voluntary)</td>
+  <td>Certified or attested security management programs</td>
+</tr>
+</tbody>
+</table></div>
+
+<p>The table is a handy reference, but there’s more to consider if you’re already planning or developing a healthcare app. Choose the section below that works for your geography first and begin reading from it.</p>
+
+<h3>HIPAA (US)</h3>
+
+<p>If you’re building a healthcare app for the US market, HIPAA is one of the first regulations to check. Its <a href="https://www.hhs.gov/hipaa/for-professionals/security/index.html">Security Rule</a> sets national standards for protecting electronic PHI (e-PHI).</p>
+
+<p>For example, when you engineer an app for a clinic, before the clinic can share PHI with you, both parties must sign a <a href="https://www.hhs.gov/hipaa/for-professionals/privacy/guidance/business-associates/index.html">Business Associate Agreement</a> (BAA). This contract makes your company directly responsible for protecting the data it handles.</p>
+
+<p>You should also keep an eye on proposed changes to the Security Rule. In January 2025, HHS published the first <a href="https://www.govinfo.gov/content/pkg/FR-2025-01-06/pdf/2024-30983.pdf">major update</a> in more than a decade. As of December 2026, these changes have not been finalized, and the current Security Rule remains in effect.</p>
+
+<h3>HITECH Act (US)</h3>
+
+<p>HITECH builds on HIPAA by making business associates directly liable for HIPAA violations, introducing tiered financial penalties, and strengthening breach notification requirements.</p>
+
+<p>If your app handles PHI for a clinic and a breach occurs, your company may face penalties alongside the clinic. The <a href="https://www.hhs.gov/hipaa/for-professionals/breach-notification/index.html">Breach Notification Rule</a> also requires covered entities to notify affected individuals and HHS about the breach. As a business associate, you must, in turn, notify the covered entity so it can meet its reporting obligations.</p>
+
+<h3>FTC rule and state privacy laws (US)</h3>
+
+<p>Not every health app falls under HIPAA. If your app operates independently of healthcare providers and insurers, other privacy rules may still apply. In the US, one of the main ones to consider is the <a href="https://www.ftc.gov/business-guidance/resources/complying-ftcs-health-breach-notification-rule-0">FTC’s Health Breach Notification Rule</a>.</p>
+
+<p>It covers most consumer health apps and requires companies to report certain breaches of users’ health information. Following its 2024 update, this can include unauthorized sharing with third parties, such as advertising platforms. So if your app sends health data to an ad platform without proper authorization, that may count as a reportable breach.</p>
+
+<p>On top of that, state privacy laws add another layer. For example, <a href="https://www.atg.wa.gov/protecting-washingtonians-personal-health-data-and-privacy">Washington’s My Health My Data Act</a> requires separate consent before collecting or sharing consumer health data and gives residents the right to request its deletion. Other states have introduced their own health privacy requirements.</p>
+
+<h3>GDPR (EU)</h3>
+
+<p>Provided your app processes personal data belonging to people in the EU, <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj">GDPR</a> applies regardless of where your company is based. Health information receives extra protection under Article 9, which classifies it as special-category data.</p>
+
+<p>You need both a lawful basis for managing personal data and a separate legal condition that allows you to handle health information. In many cases, this means obtaining the user’s explicit consent (specific, informed, and freely given).</p>
+
+<p>Two other requirements are worth considering early in development. First, you may need a Data Protection Impact Assessment (DPIA) if your app’s data processing is likely to pose a high risk to people’s rights and freedoms. Second, if processing special-category data on a large scale is one of your organization’s core activities, you may need to appoint a Data Protection Officer (DPO).</p>
+
+<h3>European Health Data Space and AI Act (EU)</h3>
+
+<p>The EU has two newer frameworks that apply alongside GDPR. First, the European Health Data Space (<a href="https://health.ec.europa.eu/ehealth-digital-health-and-care/european-health-data-space-regulation-ehds_en">EHDS</a>) regulation, which creates common rules for accessing and exchanging electronic health data across the EU. For developers, this means planning for standardized data formats, interoperability, and patients’ rights to access and share their health records.</p>
+
+<p>Second, the <a href="https://health.ec.europa.eu/ehealth-digital-health-and-care/artificial-intelligence-healthcare_en">EU AI Act</a> applies when your app includes AI: systems that are medical devices or affect care decisions can fall into the high-risk category. If yours does, you’ll need to account for additional requirements covering risk management, data governance, and human oversight.</p>
+
+<h3>UK GDPR, NHS DSPT, and DTAC (UK)</h3>
+
+<p>Looking to bring your healthcare app to the UK? Start your security and compliance work with <a href="https://ico.org.uk/about-the-ico/our-information/policies-and-procedures/data-protection-fining-guidance/statutory-background/the-maximum-amount-of-a-fine-under-uk-gdpr-and-dpa-2018">UK GDPR</a> and the Data Protection Act 2018. Selling into the NHS brings in the Data Security and Protection Toolkit (<a href="https://www.dsptoolkit.nhs.uk/">DSPT</a>). It is an annual self-assessment that any organization with access to NHS patient data and systems must complete.</p>
+
+<p>Moreover, NHS buyers use the Digital Technology Assessment Criteria (<a href="https://transform.england.nhs.uk/key-tools-and-info/digital-technology-assessment-criteria-dtac">DTAC</a>) to evaluate digital health tools for clinical safety, data protection, technical security, interoperability, and usability and accessibility.</p>
+
+<p>DTAC expects evidence of clinical risk management under <a href="https://standards.nhs.uk/information-standards-notice/clinical-risk-management-its-application-in-the-manufacture-of-health-it-systems">DCB0129</a>, the standard for manufacturers of health IT. In practice, you’ll need to appoint a Clinical Safety Officer and maintain a hazard log to identify and track potential risks to patients. Writing secure code alone won’t be enough to meet this requirement.</p>
+
+<h3>PIPEDA and provincial health privacy laws (CA)</h3>
+
+<p>Launching a healthcare app in Canada requires you to check both federal and provincial privacy standards.</p>
+
+<p>The federal <a href="https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/pipeda_brief/">PIPEDA</a> covers private-sector handling of personal information. It includes meaningful consent, safeguards appropriate to data sensitivity, and mandatory breach reporting.</p>
+
+<p>Pretty much as in the US, you need to consider state privacy laws; in the True North, the same goes for provincial laws. Several provinces, including Ontario, Alberta, and British Columbia, have their own health information acts that can take precedence for health data.</p>
+
+<h3>ISO 27001/27799, SOC 2, HITRUST (Global)</h3>
+
+<p>Not every security framework you encounter is a legal requirement. Some are voluntary standards or independent assessments that help demonstrate how your company protects data. Here are three worth considering:</p>
+
+<ul>
+  <li><a href="https://www.iso.org/standard/27001">ISO 27001</a> certifies an information security management system, with ISO 27799 translating it for health data.</li>
+  <li><a href="https://www.aicpa-cima.com/resources/landing/system-and-organization-controls-soc-suite-of-services">SOC 2</a> is an auditor’s attestation against trust criteria.</li>
+  <li><a href="https://hitrustalliance.net/">HITRUST</a> bundles HIPAA, ISO, NIST, and other requirements into one certifiable framework.</li>
+</ul>
+
+<p>Even though skipping them breaks no law, US hospitals and enterprise partners increasingly ask vendors for SOC 2 or HITRUST before signing. If you plan to work with these organizations, factor the time and resources needed to meet their expectations into your development plans.</p>
+
+<h2 id="top-security-risks-for-mobile-health-apps">Top security risks for mobile health apps</h2>
+
+<p>To be used by clinicians, hospitals, and insurance companies, your health app must prove it’s secure. At Halo Lab, we’ve learned that security starts with knowing the risks. Here are the ones we see most often in mobile health apps.</p>
+
+<figure>
+  <img src="/images/blog/healthcare-app-security-compliance-02.avif" alt="Security risks in mobile health apps" width="1920" height="1095" loading="lazy" decoding="async">
+  <figcaption>Places where each risk shows up in a mobile health app</figcaption>
+</figure>
+
+<h3>Insecure APIs and data transmission</h3>
+
+<p>Mobile health apps don’t save all the info on the phone; instead, they send requests to the server through APIs every time. If at least one of these requests isn’t secure enough, a hacker could get data of many patients, not just one.</p>
+
+<h3>Insecure data storage on the device</h3>
+
+<p>It doesn’t always take a cyberattack to expose patients’ information. PHI often leaks from places teams forget to check: local databases and caches, debug logs, screenshots the OS takes when the app goes to the background, push notification previews, and the clipboard.</p>
+
+<h3>Lost, stolen, or compromised devices</h3>
+
+<p>What if a patient loses their phone or a clinician’s tablet gets stolen? In a situation where a session is still active, or health data is stored on it without encryption, PHI may end up in the wrong hands. Developers need to account for these scenarios by using short session timeouts, secure local storage, device-level encryption, and remote logout capabilities.</p>
+
+<h3>Reverse engineering and code tampering</h3>
+
+<p>Attackers can take an app apart to see how it works, find sensitive information hidden in its code, or identify ways to bypass security checks. They can also modify the app and distribute a tampered version that looks and works like the original.</p>
+
+<h3>Third-party SDKs and tracking pixels</h3>
+
+<p>Analytics and advertising SDKs can send health data to third parties without anyone deciding to, and regulators now look for exactly that. Tracking-related disclosures have driven FTC enforcement, and HHS OCR has made tracking technologies a focus too.</p>
+
+<blockquote>Most PHI leaks we see come from an SDK nobody reviewed, not from an attack.</blockquote>
+
+<h3>Cloud misconfigurations and insider errors</h3>
+
+<p>Sometimes, a cloud storage setting makes patient records publicly accessible, or an employee gets access to information they don’t need for their job. One small configuration mistake is enough to put sensitive data at risk.</p>
+
+<h2 id="penalties-for-non-compliance">Penalties for non-compliance</h2>
+
+<p>In the event that your app fails to meet compliance requirements, what awaits you are fines at best and lawsuits, lost trust, and investor risk at worst. But forewarned is forearmed.</p>
+
+<h3>Fines by regulation</h3>
+
+<p>The figures in the table below represent maximum penalties, not automatic fines for every violation. Actual penalties depend on the severity of the violation and the circumstances. For HIPAA, OCR applies lower annual caps to the three less serious penalty tiers, while the highest cap is reserved for cases of uncorrected willful neglect.</p>
+
+<div class="article-table"><table>
+  <thead>
+  <tr>
+  <th>Regulation</th>
+  <th>Maximum fine</th>
+  <th>Who enforces it</th>
+</tr>
+</thead>
+  <tbody>
+  <tr>
+  <td>HIPAA</td>
+  <td>$2,190,294 per identical provision per year (set January 28, 2026)</td>
+  <td>HHS Office for Civil Rights</td>
+</tr>
+  <tr>
+  <td>GDPR</td>
+  <td>€20 million or 4% of global annual turnover, whichever is higher</td>
+  <td>EU data protection authorities</td>
+</tr>
+  <tr>
+  <td>UK GDPR</td>
+  <td>£17.5 million or 4% of global annual turnover, whichever is higher</td>
+  <td>ICO</td>
+</tr>
+  <tr>
+  <td>FTC Health Breach Notification Rule</td>
+  <td>Civil penalties per violation, per day, adjusted annually</td>
+  <td>FTC</td>
+</tr>
+  <tr>
+  <td>PIPEDA</td>
+  <td>Up to CAD 100,000 per violation for knowingly failing to report breaches or keep breach records</td>
+  <td>OPC / Canadian courts</td>
+</tr>
+</tbody>
+</table></div>
+
+<h3>Lawsuits, lost trust, and investor risk</h3>
+
+<p>A regulatory fine may be just the beginning of a company’s financial troubles. According to IBM’s 2026 Cost of a Data Breach <a href="https://www.ibm.com/reports/data-breach">report</a>, the average cost of a healthcare breach reaches $6.64 million. This number keeps healthcare the most expensive industry for data breaches. Beyond dealing with the breach itself, companies may face lawsuits and struggle to earn back patients’ trust.</p>
+
+<p>For startups, the damage can linger long after the security issue has been fixed. Enterprise deals may stall during security reviews, investor due diligence can take longer, and a disclosed breach may raise uncomfortable questions during future funding rounds.</p>
+
+<h2 id="how-to-build-a-secure-hipaa-compliant-healthcare-app">How to build a secure, HIPAA-compliant healthcare app</h2>
+
+<p>A regulation won’t tell you exactly what your app’s login screen should look like or how much patient information a nurse should see. Those are decisions your design and engineering teams need to make. In <a href="/projects?industries_equal=%5B%22Healthcare%22%5D">our experience</a>, the solution is a set of controls you design in from the start.</p>
+
+<figure>
+  <img src="/images/blog/healthcare-app-security-compliance-03.avif" alt="Healthcare app and website projects by Halo Lab" width="1920" height="1095" loading="lazy" decoding="async">
+  <figcaption>Some of Halo Lab’s healthcare projects</figcaption>
+</figure>
+
+<h3>Privacy by design and data minimization</h3>
+
+<p>Good <a href="https://www.halo-lab.com/healthcare/ui-ux-design">healthcare UX/UI design</a> begins with deciding what data each feature actually needs and avoiding collecting anything extra. Make this clear to users through consent screens, visible privacy settings, and requests for data access only when needed.</p>
+
+<h3>Encryption at rest and in transit</h3>
+
+<p>On the engineering side, encrypt PHI both when it is stored and when it moves between systems. Use TLS 1.2 or higher for data in transit, AES-256 for stored data, and managed encryption keys that are regularly rotated. This way, even if someone intercepts the data or gains access to storage, they cannot easily read it.</p>
+
+<h3>Secure local storage and session management</h3>
+
+<p>Treat every device as a potential security risk. It’s wise to store credentials in platform keystores and encrypt local databases. PHI can also leak through app switcher previews, debug logs, notification text, and the clipboard, so keep it out of all four. As for sessions, set them to expire after periods of inactivity. Besides, use tokens that can be revoked from the server.</p>
+
+<h3>Authentication, MFA, biometrics, and role-based access control</h3>
+
+<p>Following HIPAA’s minimum necessary standard, set up authentication to verify every user’s identity and give them access only to the information their role requires. Use MFA for everyone who handles PHI, offer biometric login options, and configure role-based access control (RBAC) for different staff members. A receptionist, nurse, and administrator shouldn’t automatically have access to the same records.</p>
+
+<p>When building a large-scale <a href="https://www.halo-lab.com/projects/lis">laboratory information system</a>, we defined access permissions for different laboratory staff members and implemented core system modules with these requirements in mind.</p>
+
+<figure>
+  <img src="/images/blog/healthcare-app-security-compliance-04.avif" alt="Healthcare product interface design" width="1920" height="1095" loading="lazy" decoding="async">
+  <figcaption>LIS: role-based access control in practice</figcaption>
+</figure>
+
+<h3>Secure APIs and EHR integration (FHIR, OAuth 2.0)</h3>
+
+<p>You’ll also need to protect every connection between your app and external systems, especially EHR platforms that exchange patient records. Where supported, use FHIR to structure healthcare data and OAuth 2.0 (SMART on FHIR in clinical settings) to manage access. Keep authorization scopes narrow, check them on every endpoint, and validate incoming data before using it, since integration errors can also affect patient records and system security. Add rate limiting, and consider certificate pinning for high-risk flows.</p>
+
+<p>We cover some of these considerations in more detail in our guide, <a href="https://www.halo-lab.com/blog/telemedicine-app-development">EHR integration in telehealth platforms</a>.</p>
+
+<h3>Audit logs and incident response plan</h3>
+
+<p>On monitoring and response, we have a few recommendations, too. Keep detailed, tamper-evident audit logs of who accessed, changed, or exported PHI, when they did it, and from where. Alongside the logs, prepare a written incident response plan that defines responsibilities, response procedures, and timelines.</p>
+
+<p>These records help investigate suspicious activity and provide evidence during an audit, while a response plan lets your team act quickly when something goes wrong.</p>
+
+<h3>HIPAA-eligible cloud and BAAs with vendors</h3>
+
+<p>When choosing cloud services, pick the ones that are eligible for handling PHI, and make sure every vendor that accesses this data has signed a Business Associate Agreement (BAA). This includes cloud providers, analytics platforms, messaging services, and customer support tools. Audit every third-party SDK for what it collects, and keep trackers out of logged-in areas. Even when a provider offers HIPAA-eligible services, your team is still responsible for secure <a href="/services/development/cloud-app-development">cloud application development</a>.</p>
+
+<h3>Secure coding and DevSecOps</h3>
+
+<p>Make security checks part of your <a href="https://www.halo-lab.com/healthcare/software-development">healthcare software development</a>. This means incorporating reviews of code and infrastructure changes, dependency scanning, static analysis, and secrets management into your CI/CD pipeline so every build goes through the same checks. As a result, you can catch vulnerable libraries, coding mistakes, and exposed credentials before they reach production. Use code obfuscation and integrity checks to make tampering more difficult, backed by server-side security controls.</p>
+
+<h3>Continuous monitoring and penetration testing</h3>
+
+<p>Even after launch, keep checking your app for security issues. Monitor unusual activity and unexpected configuration changes, and schedule penetration tests at least once a year and after major releases. Regular vulnerability scans also help identify known weaknesses before attackers can exploit them.</p>
+
+<h3>A documented risk analysis behind it all</h3>
+
+<p>A documented risk analysis should inform all these security decisions. It involves identifying the data and systems you need to protect, assessing the likelihood and potential impact of threats, and reviewing existing safeguards.</p>
+
+<p>Keep it updated as your product, infrastructure, and integrations evolve. OCR may request this document during a HIPAA investigation, while ISO and SOC 2 audits also examine how an organization identifies and manages risks. A current risk analysis makes it easier to explain your security decisions and identify where additional safeguards are needed.</p>
+
+<figure>
+  <img src="/images/blog/healthcare-app-security-compliance-05.avif" alt="Healthcare app security controls" width="1920" height="1095" loading="lazy" decoding="async">
+  <figcaption>Device, API, and cloud controls built with risk in mind</figcaption>
+</figure>
+
+<h2 id="halo-labs-healthcare-app-compliance-checklist">Halo Lab’s healthcare app compliance checklist</h2>
+
+<p>For easy reference, we’ve distilled the recommendations above into a practical checklist:</p>
+
+<div class="article-table"><table>
+  <thead>
+  <tr>
+  <th>Before development</th>
+  <th>During<br>design and<br>development</th>
+  <th>Before launch</th>
+  <th>After launch</th>
+</tr>
+</thead>
+  <tbody>
+  <tr>
+  <td>Map data collection, flows, and third-party access</td>
+  <td>Minimize data collection across all features and forms</td>
+  <td>Penetration test and fix by severity</td>
+  <td>Monitor access logs and configuration drift</td>
+</tr>
+  <tr>
+  <td>Identify applicable regulations (HIPAA, FTC, GDPR, state laws)</td>
+  <td>Implement encryption, MFA, RBAC, and audit logging from the start</td>
+  <td>Assign owners and verify breach notification and incident response plans</td>
+  <td>Re-run the risk analysis after each major release or new integration</td>
+</tr>
+  <tr>
+  <td>Conduct and document an initial risk analysis</td>
+  <td>Keep PHI out of logs, notifications, screenshots, and clipboards</td>
+  <td>Ensure consent screens and privacy policies reflect actual app practices</td>
+  <td>Repeat penetration tests annually</td>
+</tr>
+  <tr>
+  <td>Sign BAAs with all vendors handling PHI, including cloud providers</td>
+  <td>Audit third-party SDKs and prevent trackers from accessing PHI</td>
+  <td>Verify HIPAA eligibility and security configurations of cloud services</td>
+  <td>Track regulatory changes</td>
+</tr>
+  <tr>
+  <td></td>
+  <td>Run automated security checks on every build</td>
+  <td></td>
+  <td></td>
+</tr>
+</tbody>
+</table></div>
+
+<h2 id="how-to-balance-data-security-compliance-ux-in-health-apps">How to balance data security, compliance &amp; UX in health apps</h2>
+
+<p>As a design and development agency, we strongly believe that well-established security doesn’t have to make an app harder to use. Most friction comes from how controls are presented. Our developers and UX designers outlined a few key points on how to achieve balance between data security, compliance, and UX.</p>
+
+<h3>Secure UX flows with biometrics</h3>
+
+<p>Fingerprint or facial recognition can make it much quicker for users to unlock your app. Offer a secure passcode fallback for when biometrics aren’t available. When you use the phone’s built-in biometric authentication, the operating system runs the check, so your app doesn’t need to store biometric data itself.</p>
+
+<h3>Adaptive multi-factor authentication</h3>
+
+<p>Instead of asking for a second factor on every login, which might be annoying, opt for adaptive MFA. With it, additional verification can be triggered by a login from a new device, an unusual location, or a sensitive action like exporting records. Meanwhile, regular logins stay quick.</p>
+
+<figure>
+  <img src="/images/blog/healthcare-app-security-compliance-06.avif" alt="Secure healthcare app data access" width="1920" height="1095" loading="lazy" decoding="async">
+  <figcaption>Adaptive MFA adds a step only when a login looks unusual</figcaption>
+</figure>
+
+<h3>Clear privacy policies at decision points</h3>
+
+<p>Few people take the time to read a lengthy privacy policy linked in the footer. It’s useful to show a short, plain explanation at the moment a decision is made, for example when the app asks for location access or wants to share data with a provider, and link the full policy from there. Where GDPR requires explicit consent, simply including the relevant information in a privacy policy isn’t enough.</p>
+
+<h3>Session timeouts that respect the workflow</h3>
+
+<p>Think about when clinicians actually need to step away from the screen. A doctor filling in a patient chart shouldn’t have to log in again just because they paused to check something or speak to the patient. Set timeouts that account for these pauses, and make re-entry quick with biometrics. How poorly designed alerts can affect safety in clinical products is explored in our article on <a href="https://www.halo-lab.com/blog/alert-fatigue-in-healthcare">alert fatigue in healthcare</a>.</p>
+
+<p>Introducing these practices into an existing healthcare app can be trickier, especially if its architecture limits what you can change. In such cases, <a href="https://www.halo-lab.com/services/development/legacy-modernization">modernizing legacy software</a> may help address security gaps without making everyday workflows more complicated.</p>
+
+<h2 id="are-compliant-healthcare-apps-more-expensive">Are compliant healthcare apps more expensive?</h2>
+
+<p>Suppose you decide to hire a company to build and design a healthcare app. “How much does compliance add to its cost?” you might ask.</p>
+
+<p>The answer depends on what you’re building and which compliance requirements apply. As a rough market estimate, compliance-related work can add around 15–25% to the base development budget, although complex healthcare platforms may require more. This additional cost covers several areas: risk analysis, security architecture, encryption and access controls, audit logging, security reviews, and penetration testing.</p>
+
+<p>When preparing a quote, we consider:</p>
+
+<ul>
+  <li>the product’s complexity;</li>
+  <li>the types of data it handles;</li>
+  <li>the number of user roles and integrations;</li>
+  <li>applicable regulatory requirements;</li>
+  <li>project type.</li>
+</ul>
+
+<h2 id="build-secure-compliant-healthcare-apps-with-halo-lab">Build secure, compliant healthcare apps with Halo Lab</h2>
+
+<p>Which rules apply to your app depends on your data, your market, and your partners. Halo Lab has spent years building health products inside these constraints, from patient apps to clinical platforms. If you’re planning a health product and want security and compliance built in from the first sprint, <a href="/contacts">contact us</a>, and we’ll help you determine necessary regulations and what it will take to implement them.</p>
+
+<h2 id="faq">FAQ</h2>
+
+<details>
+  <summary>Is there an official HIPAA certification for apps?</summary>
+  <p>No. HHS doesn’t certify apps as “HIPAA compliant,” and no other official certification exists. You maintain and document compliance yourself. Third-party assessments and HITRUST certification can back it up, but they don’t replace your own safeguards and risk analysis.</p>
+</details>
+
+<details>
+  <summary>What is a Business Associate Agreement (BAA)?</summary>
+  <p>A BAA is a contract between a covered entity and a business associate, or between a business associate and its subcontractor. It sets out how PHI may be used, disclosed, and protected.</p>
+</details>
+
+<details>
+  <summary>Are AWS, Google Cloud, and Azure HIPAA compliant?</summary>
+  <p>They can be, if you use them correctly. All three sign BAAs and list which of their services are HIPAA-eligible. Compliance also depends on keeping PHI within those services and on how you set up access control and logging.</p>
+</details>
+
+<details>
+  <summary>Can a health app send PHI in push notifications or SMS?</summary>
+  <p>Avoid it. As push previews and SMS show up on lock screens, and SMS isn’t encrypted, it’s better to treat both as insecure. A safe choice is to send a neutral alert (“You have a new message”) and keep the content behind a login in the app.</p>
+</details>
+
+<details>
+  <summary>What changes are coming to the HIPAA Security Rule?</summary>
+  <p>HHS published a proposed update in January 2025 that would make encryption and MFA mandatory, with limited exceptions, and remove the distinction between “required” and “addressable” implementation specifications. As of December 2026, it hasn’t been finalized. It still makes sense to design new builds to the proposed standard.</p>
+</details>
+
+<details>
+  <summary>Does my health app need FDA clearance?</summary>
+  <p>Only if it functions as a medical device, for example, by diagnosing or treating a condition or driving clinical decisions. Check the FDA’s digital health guidance early to keep in line with the requirements.</p>
+</details>
+
+<details>
+  <summary>What is a compliant healthcare app?</summary>
+  <p>One that meets the legal and regulatory requirements of every region it operates in. That covers not only the code, but also written policies, staff training, regular risk assessments, and a plan for what happens after a breach.</p>
+</details>
+
+<details>
+  <summary>Do all healthcare apps need HIPAA or GDPR compliance?</summary>
+  <p>Not necessarily. It depends on what the app does and whose data it holds. HIPAA applies when a covered entity or its business associate handles identifiable health data, and GDPR applies to anyone processing personal data of people in the EU.</p>
+</details>
+
+<details>
+  <summary>How can patients know if an app is safe?</summary>
+  <p>The privacy policy is the first thing to look at. It should be easy to find and clearly explain what data the app collects, how it uses it, and whether it shares it with third parties. Then, check whether the provider also explains its security practices or holds certifications such as ISO 27001 or SOC 2. These can indicate a commitment to data protection, but no certificate guarantees that an app is completely safe.</p>
+</details>
+
+<details>
+  <summary>Can small startups meet healthcare compliance requirements?</summary>
+  <p>Yes. It takes effort, but building security in from the first sprint keeps both cost and workload manageable.</p>
+</details>
+
+<details>
+  <summary>Is it possible to comply with multiple regulations at once?</summary>
+  <p>Yes, and apps with international users usually have to. HIPAA, GDPR, and the others share many principles, such as encryption, access control, and breach response, so one well-designed set of controls covers most of each. The differences are mostly in consent rules, user rights, and reporting deadlines.</p>
+</details>
+
+<details>
+  <summary>How long does it take to get a healthcare app audited?</summary>
+  <p>An internal assessment can take a few weeks, while a full ISO 27001 certification can take several months. The timeline depends on how complex the app is, what the audit covers, and which standard you’re measured against.</p>
+</details>
