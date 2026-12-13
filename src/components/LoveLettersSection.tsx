@@ -1,157 +1,102 @@
-import { useState } from "react";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { useRef, useState, type TouchEvent } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { AWARDS, LOVE_LETTERS } from "../data/haloContent";
+import "./loveLetters.css";
+
+const total = LOVE_LETTERS.length;
+const firstReview = Math.max(0, LOVE_LETTERS.findIndex((review) => review.id === "marshall"));
 
 export default function LoveLettersSection() {
-  const [active, setActive] = useState(0);
-  const total = LOVE_LETTERS.length;
+  const [active, setActive] = useState(firstReview);
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
 
-  const prev = () => setActive((i) => (i - 1 + total) % total);
-  const next = () => setActive((i) => (i + 1) % total);
+  const move = (step: number) => setActive((index) => (index + step + total) % total);
 
-  const getOffset = (idx: number) => {
-    let diff = idx - active;
-    if (diff > total / 2) diff -= total;
-    if (diff < -total / 2) diff += total;
-    return diff;
-  };
+  function finishSwipe(event: TouchEvent) {
+    const start = touchStart.current;
+    touchStart.current = null;
+    if (!start) return;
+
+    const touch = event.changedTouches[0];
+    const dx = touch.clientX - start.x;
+    const dy = touch.clientY - start.y;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) move(dx < 0 ? 1 : -1);
+  }
 
   return (
-    <section
-      id="love-letters"
-      className="bg-[#02021e] py-16 lg:py-24 overflow-hidden"
-    >
-      <div className="halo-container">
-        <div className="relative rounded-2xl bg-[#f5f5f7] text-[#02021e] pt-14 pb-10 px-4 sm:px-8 lg:px-14 overflow-hidden">
-          {/* Giant Overlapping Serif Heading */}
-          <div className="relative z-20 text-center pointer-events-none mb-6 lg:mb-10">
-            <h2 className="font-serif-italic text-[3rem] sm:text-[4.75rem] lg:text-[6rem] leading-[0.92] tracking-[-0.03em] text-[#02021e]">
-              100+ verified
-              <br />
-              love letters
-            </h2>
-          </div>
+    <section id="love-letters" className="love-letters" aria-labelledby="love-letters-title" aria-roledescription="carousel">
+      <div className="love-letters__deck">
+        <h2 id="love-letters-title" className="love-letters__heading font-serif-italic">
+          100+ verified<br />love letters
+        </h2>
 
-          {/* Stacked Card Stage */}
-          <div className="relative h-[25rem] sm:h-[26rem] lg:h-[27rem] flex items-center justify-center">
-            {LOVE_LETTERS.map((item, idx) => {
-              const offset = getOffset(idx);
-              const absOffset = Math.abs(offset);
-              const visible = absOffset <= 2;
+        <div
+          className="love-letters__slides"
+          onTouchStart={({ touches }) => {
+            touchStart.current = touches.length === 1 ? { x: touches[0].clientX, y: touches[0].clientY } : null;
+          }}
+          onTouchEnd={finishSwipe}
+          onTouchCancel={() => { touchStart.current = null; }}
+        >
+          {LOVE_LETTERS.map((review, index) => {
+            const forward = (index - active + total) % total;
+            const offset = forward > total / 2 ? forward - total : forward;
 
-              let bgColor = "#ffffff";
-              if (absOffset === 1) bgColor = "#becde2";
-              if (absOffset === 2) bgColor = "#788faf";
-
-              const translateX = offset * 12;
-              const scale = 1 - absOffset * 0.06;
-              const translateY = absOffset * 14;
-              const zIndex = 10 - absOffset;
-
-              return (
-                <article
-                  key={item.id}
-                  onClick={() => {
-                    if (offset !== 0) setActive(idx);
-                  }}
-                  style={{
-                    backgroundColor: bgColor,
-                    transform: `translateX(${translateX}%) translateY(${translateY}px) scale(${scale})`,
-                    zIndex,
-                    opacity: visible ? 1 : 0,
-                    pointerEvents: visible ? "auto" : "none",
-                  }}
-                  className={`absolute w-full max-w-[44rem] rounded-xl px-6 sm:px-12 py-8 sm:py-10 shadow-xl transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] flex flex-col items-center text-center ${
-                    offset !== 0 ? "cursor-pointer" : ""
-                  }`}
-                >
-                  {/* Rating */}
-                  <div className="flex items-center gap-1.5 text-sm font-semibold text-[#02021e] mb-5">
-                    <span>{item.rating}</span>
-                    <img src="/images/icon-star.svg" alt="5 stars" className="w-4 h-4" />
+            return (
+              <figure
+                key={review.id}
+                className="love-letters__slide"
+                data-offset={offset}
+                aria-hidden={offset !== 0}
+                onClick={offset !== 0 ? () => setActive(index) : undefined}
+              >
+                <div className="love-letters__rating">
+                  <span>{review.rating}<span className="sr-only"> out of 5</span></span>
+                  <span className="love-letters__stars" aria-hidden="true">
+                    {Array.from({ length: 5 }, (_, star) => (
+                      <img key={star} src="/images/icon-star.svg" width="16" height="16" alt="" />
+                    ))}
+                  </span>
+                </div>
+                <blockquote className="love-letters__quote">{review.quote}</blockquote>
+                <figcaption className="love-letters__author">
+                  <img src={review.avatar} width="56" height="56" loading="lazy" alt="" />
+                  <div>
+                    <div className="love-letters__name">{review.author}</div>
+                    <div className="love-letters__role">{review.role}</div>
                   </div>
+                </figcaption>
+              </figure>
+            );
+          })}
+        </div>
 
-                  {/* Quote */}
-                  <blockquote className="text-lg sm:text-xl lg:text-2xl font-normal leading-[1.4] tracking-[-0.015em] text-[#02021e] mb-8 max-w-[36rem]">
-                    {item.quote}
-                  </blockquote>
+        <div className="love-letters__arrows">
+          <button type="button" onClick={() => move(-1)} aria-label="Previous testimonial"><ChevronLeft aria-hidden="true" /></button>
+          <button type="button" onClick={() => move(1)} aria-label="Next testimonial"><ChevronRight aria-hidden="true" /></button>
+        </div>
 
-                  {/* Author */}
-                  <div className="flex items-center gap-3.5 mt-auto">
-                    <img
-                      src={item.avatar}
-                      alt={item.author}
-                      className="w-11 h-11 rounded-full object-cover border border-[#02021e]/10"
-                    />
-                    <div className="text-left">
-                      <div className="text-sm font-semibold text-[#02021e]">
-                        {item.author}
-                      </div>
-                      <div className="text-xs text-[#02021e]/60">{item.role}</div>
-                    </div>
-                  </div>
-                </article>
-              );
-            })}
-
-            {/* Navigation Prev / Next Buttons */}
-            <button
-              type="button"
-              onClick={prev}
-              aria-label="Previous testimonial"
-              className="group absolute left-0 sm:left-2 top-1/2 -translate-y-1/2 z-30 w-11 h-11 rounded-full bg-[#02021e] text-white flex items-center justify-center shadow-lg hover:bg-[#3719ca] transition-colors cursor-pointer"
-            >
-              <ArrowLeft className="w-4 h-4 transition-transform duration-200 group-hover:-translate-x-0.5" />
-            </button>
-            <button
-              type="button"
-              onClick={next}
-              aria-label="Next testimonial"
-              className="group absolute right-0 sm:right-2 top-1/2 -translate-y-1/2 z-30 w-11 h-11 rounded-full bg-[#02021e] text-white flex items-center justify-center shadow-lg hover:bg-[#3719ca] transition-colors cursor-pointer"
-            >
-              <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
-            </button>
-          </div>
-
-          {/* Pagination Dots */}
-          <div className="flex items-center justify-center gap-2 mt-6 mb-10">
-            {LOVE_LETTERS.map((item, idx) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => setActive(idx)}
-                aria-label={`View testimonial ${idx + 1} from ${item.author}`}
-                className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                  idx === active
-                    ? "w-7 bg-[#02021e]"
-                    : "w-1.5 bg-[#02021e]/25 hover:bg-[#02021e]/50"
-                }`}
-              />
-            ))}
-          </div>
-
-          {/* Awards Strip */}
-          <div className="border-t border-[#02021e]/10 pt-8">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 items-center justify-items-center">
-              {AWARDS.map((award) => (
-                <a
-                  key={award.name}
-                  href={award.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="opacity-75 hover:opacity-100 transition-opacity duration-200 flex items-center justify-center p-2"
-                >
-                  <img
-                    src={award.image}
-                    alt={award.name}
-                    className="h-9 sm:h-11 w-auto object-contain"
-                  />
-                </a>
-              ))}
-            </div>
-          </div>
+        <div className="love-letters__awards">
+          {AWARDS.map((award) => (
+            <a key={award.name} href={award.href} target="_blank" rel="noopener noreferrer">
+              <img src={award.image} alt={award.name} loading="lazy" />
+            </a>
+          ))}
         </div>
       </div>
+
+      <div className="love-letters__pagination">
+        {LOVE_LETTERS.map((review, index) => (
+          <button
+            key={review.id}
+            type="button"
+            aria-label={`View testimonial ${index + 1} from ${review.author}`}
+            aria-current={index === active ? "true" : undefined}
+            onClick={() => setActive(index)}
+          />
+        ))}
+      </div>
+      <p className="sr-only" role="status">Review {active + 1} of {total}: {LOVE_LETTERS[active].author}</p>
     </section>
   );
 }

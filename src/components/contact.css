@@ -102,6 +102,53 @@
   min-height: 40.875rem;
   padding: 2rem 2.5rem;
 }
+.contact-account {
+  margin-bottom: 1.25rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--contact-border);
+  font-size: 0.875rem;
+}
+.contact-account summary,
+.contact-account-link {
+  width: fit-content;
+  color: var(--blue);
+  cursor: pointer;
+}
+.contact-account summary:hover,
+.contact-account-link:hover {
+  text-decoration: underline;
+}
+.contact-account-row,
+.contact-account-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+.contact-account-row {
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+  overflow-wrap: anywhere;
+}
+.contact-account details[open] > summary,
+.contact-account .contact-fields {
+  margin-bottom: 0.75rem;
+}
+.contact-account-actions,
+.contact-account-error {
+  margin-top: 0.75rem;
+}
+.contact-account-error {
+  color: #bc3024;
+}
+.contact-account table {
+  width: 100%;
+  text-align: left;
+  font-size: 0.8rem;
+}
+.contact-account :is(td, th) {
+  padding: 0.25rem;
+}
 .contact-form {
   display: flex;
   flex: 1;
@@ -145,11 +192,11 @@
   transition: border-color 0.2s;
 }
 .contact-fields
-  :is(input[type="text"], input[type="email"], input[type="tel"], select, textarea):hover {
+  :is(input[type="text"], input[type="email"], input[type="tel"], input[type="password"], select, textarea):hover {
   border-color: var(--blue-dark-50);
 }
 .contact-fields
-  :is(input[type="text"], input[type="email"], input[type="tel"], select, textarea):focus {
+  :is(input[type="text"], input[type="email"], input[type="tel"], input[type="password"], select, textarea):focus {
   border-color: var(--blue);
 }
 .contact-fields [aria-invalid="true"] {

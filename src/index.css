@@ -60,6 +60,7 @@
   --blue-dark: #02021e;
   --gradient-navy: #000218;
   --gradient-blue: #1964d1;
+  --reviews-blue: #0e3a82;
   --articles-deep-blue: #104491;
   --articles-sky: #79a4e0;
   --blue: #3719ca;
@@ -169,7 +170,7 @@ body {
 }
 
 .showreel-cursor {
-  position: fixed;
+  position: absolute;
   top: 0;
   left: 0;
   z-index: 40;
@@ -405,7 +406,7 @@ body {
 }
 
 .success-stats {
-  background: linear-gradient(var(--blue-dark), var(--articles-deep-blue));
+  background: linear-gradient(var(--reviews-blue), var(--articles-deep-blue));
 }
 
 .related-articles {

@@ -52,17 +52,19 @@ export function DesktopDropdown({ menu, activeMenu, onChange, children }: Dropdo
         ref={trigger}
         aria-expanded={open}
         aria-controls={`nav-${menu}`}
-        className={`flex items-center gap-1.5 uppercase cursor-pointer hover:text-white ${open ? "text-white" : ""}`}
+        className={`group flex items-center gap-1.5 uppercase cursor-pointer hover:text-white ${open ? "text-white" : ""}`}
         onClick={(event) => {
           const mouseClick =
             event.nativeEvent instanceof PointerEvent && event.nativeEvent.pointerType === "mouse";
           onChange(open && !mouseClick ? null : menu);
         }}
       >
-        {menu}
+        <span className="halo-roll-link" data-roll={menu}>
+          <span>{menu}</span>
+        </span>
         <ChevronDown
           aria-hidden="true"
-          className={`size-4 transition-transform ${open ? "rotate-180" : ""}`}
+          className={`size-4 transition-transform duration-300 group-hover:translate-y-0.5 ${open ? "rotate-180" : ""}`}
         />
       </button>
       <div

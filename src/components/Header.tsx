@@ -224,7 +224,9 @@ export default function Header({ light = false, hideOnScroll = false }: { light?
               href="/projects"
               className="inline-flex items-center py-1.5 uppercase hover:text-white cursor-pointer"
             >
-              Projects
+              <span className="halo-roll-link" data-roll="Projects">
+                <span>Projects</span>
+              </span>
             </a>
 
             <DesktopDropdown menu="studio" activeMenu={activeMenu} onChange={setActiveMenu}>

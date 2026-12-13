@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
 import { CONTACT_EMAIL, CONTACT_FAQ, CONTACT_REVIEWS } from "../data/contactContent";
-import ContactForm from "./ContactForm";
+import ContactCard from "./ContactCard";
 import "./contact.css";
 
 function ContactReviews() {
@@ -78,7 +78,7 @@ export default function ContactPage() {
           </div>
         </header>
         <div className="contact-main">
-          <ContactForm />
+          <ContactCard />
           <aside
             hidden={!faqOpen}
             id="contact-faq"

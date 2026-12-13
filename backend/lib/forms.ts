@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import type { NextApiHandler, NextApiRequest } from "next";
+import type { Request, Response } from "express";
 import { EMAIL_PATTERN } from "../../src/data/contactContent";
 
 export class FormError extends Error {
@@ -24,7 +24,7 @@ export function email(value: unknown, label = "your email address"): string {
   return address;
 }
 
-export function submissionKey(req: NextApiRequest): string {
+export function submissionKey(req: Request): string {
   const key = req.headers["idempotency-key"];
   if (key === undefined) return randomUUID();
   if (typeof key !== "string" || !/^[a-zA-Z0-9_-]{1,128}$/.test(key)) {
@@ -33,26 +33,8 @@ export function submissionKey(req: NextApiRequest): string {
   return key;
 }
 
-export function postForm(save: (fields: Record<string, unknown>, req: NextApiRequest) => void): NextApiHandler {
-  return (req, res) => {
-    res.setHeader("Cache-Control", "no-store");
-    if (req.method !== "POST") {
-      res.setHeader("Allow", "POST");
-      return res.status(405).json({ error: "Use POST to submit this form." });
-    }
-    if (req.headers["content-type"]?.split(";")[0].trim().toLowerCase() !== "application/json") {
-      return res.status(415).json({ error: "Send the form as application/json." });
-    }
-    if (!req.body || typeof req.body !== "object" || Array.isArray(req.body)) {
-      return res.status(400).json({ error: "Expected a JSON object." });
-    }
-    try {
-      save(req.body, req);
-      return res.status(200).json({ ok: true });
-    } catch (error) {
-      if (error instanceof FormError) return res.status(error.status).json({ error: error.message });
-      console.error("Could not save a form submission:", error instanceof Error ? error.message : "storage error");
-      return res.status(503).json({ error: "We couldn’t save your submission. Please try again." });
-    }
-  };
+export function sendApiError(res: Response, error: unknown, message: string) {
+  if (error instanceof FormError) return res.status(error.status).json({ error: error.message });
+  console.error(message, error instanceof Error ? error.message : "storage error");
+  return res.status(503).json({ error: message });
 }

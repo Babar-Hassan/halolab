@@ -6,6 +6,8 @@ import { CASE_STUDIES, CaseStudyItem } from "../data/haloContent";
 
 gsap.registerPlugin(ScrollTrigger);
 
+const COUNTER_STEP_DELAY = 700;
+
 interface CaseStudyShowcaseProps {
   onSelectCaseStudy: (study: CaseStudyItem) => void;
 }
@@ -17,11 +19,51 @@ export default function CaseStudyShowcase({ onSelectCaseStudy }: CaseStudyShowca
 
   const [activeIndex, setActiveIndex] = useState(0);
   const [sectionHovered, setSectionHovered] = useState(false);
+  const activeIndexRef = useRef(0);
+  const targetIndexRef = useRef(0);
+  const counterTimeoutRef = useRef<number | null>(null);
+  const lastCounterStepRef = useRef(0);
 
-  // Scroll-pinned 4-step progression synchronized with GSAP ScrollTrigger + Lenis across all viewports
+  useEffect(() => {
+    activeIndexRef.current = activeIndex;
+  }, [activeIndex]);
+
+  // Scroll-pinned 4-step progression. The page keeps its normal scroll speed;
+  // only the counter is throttled so it advances one case at a time.
   useEffect(() => {
     const wrap = wrapRef.current;
     if (!wrap) return;
+
+    const scheduleCounterStep = () => {
+      if (counterTimeoutRef.current) window.clearTimeout(counterTimeoutRef.current);
+      const elapsed = performance.now() - lastCounterStepRef.current;
+      const delay = Math.max(0, COUNTER_STEP_DELAY - elapsed);
+      counterTimeoutRef.current = window.setTimeout(() => {
+        counterTimeoutRef.current = null;
+        stepCounter();
+      }, delay);
+    };
+
+    const stepCounter = () => {
+      const current = activeIndexRef.current;
+      const target = targetIndexRef.current;
+      if (current === target) return;
+
+      const elapsed = performance.now() - lastCounterStepRef.current;
+      if (elapsed < COUNTER_STEP_DELAY) {
+        scheduleCounterStep();
+        return;
+      }
+
+      // Move only one case toward the scroll position per interval, so a fast
+      // scroll never makes the counter jump through several numbers at once.
+      const next = current + Math.sign(target - current);
+      activeIndexRef.current = next;
+      lastCounterStepRef.current = performance.now();
+      setActiveIndex((prev) => (prev !== next ? next : prev));
+
+      if (next !== target) scheduleCounterStep();
+    };
 
     const st = ScrollTrigger.create({
       trigger: wrap,
@@ -30,11 +72,11 @@ export default function CaseStudyShowcase({ onSelectCaseStudy }: CaseStudyShowca
       scrub: true,
       onUpdate: (self) => {
         // Divide [0, 1] evenly into 4 clear scroll segments (0..0.25, 0.25..0.5, 0.5..0.75, 0.75..1)
-        const idx = Math.min(
+        targetIndexRef.current = Math.min(
           CASE_STUDIES.length - 1,
           Math.max(0, Math.floor(self.progress * CASE_STUDIES.length - 0.0001))
         );
-        setActiveIndex((prev) => (prev !== idx ? idx : prev));
+        stepCounter();
       },
     });
 
@@ -45,6 +87,7 @@ export default function CaseStudyShowcase({ onSelectCaseStudy }: CaseStudyShowca
     return () => {
       window.removeEventListener("load", handleRefresh);
       window.clearTimeout(timer);
+      if (counterTimeoutRef.current) window.clearTimeout(counterTimeoutRef.current);
       st.kill();
     };
   }, []);
@@ -64,8 +107,8 @@ export default function CaseStudyShowcase({ onSelectCaseStudy }: CaseStudyShowca
       gsap.killTweensOf(preview);
       if (mq.matches) {
         gsap.set(preview, { xPercent: -50, yPercent: -50, x: 0, y: 0, scale: 1 });
-        xTo = gsap.quickTo(preview, "x", { duration: 0.45, ease: "power2.out" });
-        yTo = gsap.quickTo(preview, "y", { duration: 0.45, ease: "power2.out" });
+        xTo = gsap.quickTo(preview, "x", { duration: 0.28, ease: "power3.out" });
+        yTo = gsap.quickTo(preview, "y", { duration: 0.28, ease: "power3.out" });
       } else {
         xTo = null;
         yTo = null;
@@ -84,11 +127,11 @@ export default function CaseStudyShowcase({ onSelectCaseStudy }: CaseStudyShowca
         return;
       }
       const rect = section.getBoundingClientRect();
-      // Subtle clamped offset around center so dialog stays steady and easy to target
+      // Clamped parallax offset so the dialog drifts noticeably with the pointer.
       const nx = (e.clientX - rect.left) / rect.width - 0.5;
       const ny = (e.clientY - rect.top) / rect.height - 0.5;
-      xTo(nx * 64);
-      yTo(ny * 42);
+      xTo(nx * 120);
+      yTo(ny * 90);
     };
 
     const parkCenter = () => {
@@ -136,6 +179,8 @@ export default function CaseStudyShowcase({ onSelectCaseStudy }: CaseStudyShowca
   const scrollToCaseIndex = (idx: number) => {
     const wrap = wrapRef.current;
     if (!wrap) {
+      activeIndexRef.current = idx;
+      targetIndexRef.current = idx;
       setActiveIndex(idx);
       return;
     }
@@ -145,6 +190,8 @@ export default function CaseStudyShowcase({ onSelectCaseStudy }: CaseStudyShowca
       window.scrollY +
       (scrollable * (idx + 0.15)) / CASE_STUDIES.length;
     window.scrollTo({ top: targetTop, behavior: "smooth" });
+    targetIndexRef.current = idx;
+    activeIndexRef.current = idx;
     setActiveIndex(idx);
   };
 
@@ -223,7 +270,7 @@ export default function CaseStudyShowcase({ onSelectCaseStudy }: CaseStudyShowca
               <span>0</span>
               <div className="relative h-[1em] overflow-hidden w-[0.65em]">
                 <div
-                  className="transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
+                  className="transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
                   style={{ transform: `translateY(${-activeIndex * 100}%)` }}
                 >
                   {CASE_STUDIES.map((s, idx) => (

@@ -23,17 +23,26 @@ export default function HeroShowreelSection({
   const heroTitleRef = useRef<HTMLHeadingElement>(null);
   const showreelClipRef = useRef<HTMLDivElement>(null);
   const showreelCursorRef = useRef<HTMLSpanElement>(null);
+  const showreelScopeRef = useRef<HTMLDivElement>(null);
 
   const [lottieReady, setLottieReady] = useState(false);
 
   function trackShowreelPointer(event: PointerEvent<HTMLDivElement>) {
     const cursor = showreelCursorRef.current;
+    const scope = showreelScopeRef.current;
     const canHover = event.pointerType !== "touch";
     event.currentTarget.toggleAttribute("data-hover-pointer", canHover);
-    if (!canHover || !cursor) return;
+    if (!canHover || !cursor || !scope) return;
 
-    cursor.style.left = `${event.clientX}px`;
-    cursor.style.top = `${event.clientY}px`;
+    // Keep the cursor in coordinates relative to the showreel section so it
+    // scrolls with the page instead of floating over other sections.
+    const rect = scope.getBoundingClientRect();
+    cursor.style.left = `${event.clientX - rect.left}px`;
+    cursor.style.top = `${event.clientY - rect.top}px`;
+  }
+
+  function clearShowreelPointer(event: PointerEvent<HTMLDivElement>) {
+    event.currentTarget.removeAttribute("data-hover-pointer");
   }
 
   // Load Halo Lab Hero Lottie Hand + Crystal — scrubbed by MOUSE_X (exact IX2 a-57 behavior!)
@@ -210,36 +219,39 @@ export default function HeroShowreelSection({
           </div>
 
           {/* Interactive Showreel Card with Scroll Clip Reveal */}
-          <div
-            ref={showreelClipRef}
-            onPointerEnter={trackShowreelPointer}
-            onPointerMove={trackShowreelPointer}
-            className="showreel-card relative w-full h-[18rem] sm:h-[26rem] lg:h-[42rem] rounded-xl overflow-hidden bg-[#080d38] border border-white/15 shadow-2xl origin-center"
-          >
-            <iframe
-              title="Halo Lab Showreel Background"
-              aria-hidden="true"
-              tabIndex={-1}
-              src="https://player.vimeo.com/video/1208753242?background=1&autoplay=1&loop=1&muted=1&autopause=0"
-              className="w-full h-full scale-[1.08] pointer-events-none"
-              allow="autoplay; fullscreen; picture-in-picture"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#02021e]/60 via-transparent to-[#02021e]/25 pointer-events-none" />
-            <button
-              type="button"
-              aria-label="Watch Halo Lab showreel"
-              onClick={onOpenShowreel}
-              className="showreel-trigger absolute inset-0 grid place-items-center cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white"
+          <div ref={showreelScopeRef} className="relative">
+            <div
+              ref={showreelClipRef}
+              onPointerEnter={trackShowreelPointer}
+              onPointerMove={trackShowreelPointer}
+              onPointerLeave={clearShowreelPointer}
+              className="showreel-card relative w-full h-[18rem] sm:h-[26rem] lg:h-[42rem] rounded-xl overflow-hidden bg-[#080d38] border border-white/15 shadow-2xl origin-center"
             >
-              <span aria-hidden="true" className="showreel-play w-16 h-16 rounded-full bg-[#fdc448] text-[#02021e] flex items-center justify-center shadow-xl">
-                <Play className="w-6 h-6 fill-current ml-0.5" />
-              </span>
-            </button>
+              <iframe
+                title="Halo Lab Showreel Background"
+                aria-hidden="true"
+                tabIndex={-1}
+                src="https://player.vimeo.com/video/1208753242?background=1&autoplay=1&loop=1&muted=1&autopause=0"
+                className="w-full h-full scale-[1.08] pointer-events-none"
+                allow="autoplay; fullscreen; picture-in-picture"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#02021e]/60 via-transparent to-[#02021e]/25 pointer-events-none" />
+              <button
+                type="button"
+                aria-label="Watch Halo Lab showreel"
+                onClick={onOpenShowreel}
+                className="showreel-trigger absolute inset-0 grid place-items-center cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white"
+              >
+                <span aria-hidden="true" className="showreel-play w-16 h-16 rounded-full bg-[#fdc448] text-[#02021e] flex items-center justify-center shadow-xl">
+                  <Play className="w-6 h-6 fill-current ml-0.5" />
+                </span>
+              </button>
+            </div>
+            {/* Scoped to the showreel section so it never follows the viewport into other sections. */}
+            <span ref={showreelCursorRef} aria-hidden="true" className="showreel-cursor">
+              <span>Watch our<br />showreel</span>
+            </span>
           </div>
-          {/* Keep the cursor in viewport coordinates, outside the scaled and clipped card. */}
-          <span ref={showreelCursorRef} aria-hidden="true" className="showreel-cursor">
-            <span>Watch our<br />showreel</span>
-          </span>
         </div>
       </section>
     </>

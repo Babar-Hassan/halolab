@@ -1,8 +1,9 @@
 import { useRef, useState } from "react";
 
-export function useFormSubmission(endpoint: "/api/contact" | "/api/newsletter" | "/api/referrals") {
+export function useFormSubmission(endpoint: "/api/contact" | "/api/newsletter" | "/api/referrals", onUnauthorized?: () => void) {
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
   const [error, setError] = useState("");
+  const [message, setMessage] = useState("");
   const busy = useRef(false);
   const attempt = useRef<{ body: string; key: string } | null>(null);
 
@@ -25,11 +26,13 @@ export function useFormSubmission(endpoint: "/api/contact" | "/api/newsletter" |
       });
       const result = await response.json().catch(() => null);
       if (!response.ok || result?.ok !== true) {
+        if (response.status === 401) onUnauthorized?.();
         setError(typeof result?.error === "string" ? result.error : "We couldn’t save your submission. Please try again.");
         setStatus("error");
         return false;
       }
       attempt.current = null;
+      setMessage(typeof result.message === "string" ? result.message : "");
       setStatus("success");
       return true;
     } catch {
@@ -44,8 +47,9 @@ export function useFormSubmission(endpoint: "/api/contact" | "/api/newsletter" |
   function reset() {
     if (busy.current) return;
     setError("");
+    setMessage("");
     setStatus("idle");
   }
 
-  return { submit, reset, error, sending: status === "sending", submitted: status === "success" };
+  return { submit, reset, error, message, sending: status === "sending", submitted: status === "success" };
 }

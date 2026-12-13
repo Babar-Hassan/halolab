@@ -21,13 +21,15 @@ const messages: Record<string, string> = {
 
 type Field = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
 
-export default function ContactForm() {
+type ContactFormProps = { accountEmail: string; accountPending: boolean; onSessionChanged: () => void };
+
+export default function ContactForm({ accountEmail, accountPending, onSessionChanged }: ContactFormProps) {
   const phone = useRef<HTMLInputElement>(null);
   const dialPicker = useRef<ReturnType<typeof intlTelInput> | null>(null);
   const form = useRef<HTMLFormElement>(null);
   const confirmationTitle = useRef<HTMLHeadingElement>(null);
   const [errors, setErrors] = useState<string[]>([]);
-  const inquiry = useFormSubmission("/api/contact");
+  const inquiry = useFormSubmission("/api/contact", onSessionChanged);
   const service = new URLSearchParams(window.location.search).get("service");
 
   useEffect(() => {
@@ -53,6 +55,7 @@ export default function ContactForm() {
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (accountPending) return;
     const fields = Array.from(event.currentTarget.querySelectorAll<Field>("[required]"));
     const invalid = fields.filter((field) => !field.value.trim() || !field.validity.valid);
     setErrors(invalid.map((field) => field.name));
@@ -73,6 +76,7 @@ export default function ContactForm() {
       phone: number ? picker?.getNumber() || fallback : "",
       project: String(data.get("project")),
       budget: String(data.get("budget")),
+      expectedAccountEmail: accountEmail,
     });
   }
 
@@ -93,7 +97,7 @@ export default function ContactForm() {
   }
 
   return (
-    <div className="contact-card">
+    <>
       <form
         ref={form}
         hidden={inquiry.submitted}
@@ -118,6 +122,7 @@ export default function ContactForm() {
                 name={name}
                 type={type}
                 autoComplete={autoComplete}
+                defaultValue={name === "email" ? accountEmail : undefined}
                 required
                 maxLength={256}
                 pattern={type === "email" ? EMAIL_PATTERN.source : undefined}
@@ -166,7 +171,7 @@ export default function ContactForm() {
         </fieldset>
         {inquiry.error && <p role="alert" className="text-sm text-[#bc3024]">{inquiry.error}</p>}
         <div className="contact-submit-row">
-          <button className="contact-submit" type="submit" disabled={inquiry.sending}>
+          <button className="contact-submit" type="submit" disabled={inquiry.sending || accountPending}>
             {inquiry.sending ? "Sending…" : "Send a message"}
           </button>
           <p>
@@ -189,6 +194,7 @@ export default function ContactForm() {
             Thank you for your inquiry
           </h1>
           <p>Your project details have been received.</p>
+          {inquiry.message && <p>{inquiry.message}</p>}
           <button
             type="button"
             onClick={() => {
@@ -202,6 +208,6 @@ export default function ContactForm() {
           </button>
         </div>
       )}
-    </div>
+    </>
   );
 }

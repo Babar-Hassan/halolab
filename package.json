@@ -9,18 +9,22 @@
   "scripts": {
     "dev": "concurrently -k -n api,web \"npm:dev:api\" \"npm:dev:web\"",
     "dev:web": "vite --port=3000 --host=0.0.0.0",
-    "dev:api": "next dev backend --hostname 127.0.0.1 --port 3001",
-    "build": "vite build && next build backend",
-    "start": "node server.mjs",
-    "preview": "node server.mjs --port 4173",
-    "clean": "node -e \"for (const dir of ['dist', 'backend/.next']) require('node:fs').rmSync(dir, { recursive: true, force: true })\"",
+    "dev:api": "tsx watch backend/server.ts --api-only --host 127.0.0.1 --port 3001",
+    "build": "vite build && tsc -p backend --noEmit && esbuild backend/server.ts --bundle --platform=node --target=node22 --format=esm --packages=external --outfile=build/server.mjs",
+    "postbuild": "node -e \"require('node:fs').copyFileSync('backend/schema.sql', 'build/schema.sql')\"",
+    "db:import": "tsx backend/import-sqlite.ts",
+    "start": "node build/server.mjs",
+    "preview": "node build/server.mjs --port 4173",
+    "clean": "node -e \"for (const dir of ['dist', 'build']) require('node:fs').rmSync(dir, { recursive: true, force: true })\"",
     "lint": "tsc --noEmit && tsc -p backend --noEmit"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",
     "@tailwindcss/vite": "^4.3.3",
     "@vitejs/plugin-react": "^6.1.1",
+    "cookie-parser": "^1.4.7",
     "dotenv": "^17.2.3",
+    "dotenv-expand": "^12.0.3",
     "express": "^4.21.2",
     "gsap": "^3.15.1",
     "intl-tel-input": "20.3.0",
@@ -28,12 +32,15 @@
     "lottie-web": "^5.13.0",
     "lucide-react": "^0.546.0",
     "motion": "^12.23.24",
-    "next": "^16.5.1",
+    "nodemailer": "10.6.6",
+    "postgres": "4.3.0",
     "react": "^19.0.1",
     "react-dom": "^19.0.1",
     "vite": "^8.3.0"
   },
   "devDependencies": {
+    "@types/cookie-parser": "^1.4.10",
+    "@types/express": "^4.17.21",
     "@types/node": "^22.14.0",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
@@ -42,7 +49,6 @@
     "esbuild": "^0.25.0",
     "tailwindcss": "^4.3.3",
     "tsx": "^4.21.0",
-    "typescript": "^7.0.2",
-    "@types/express": "^4.17.21"
+    "typescript": "^7.0.2"
   }
 }

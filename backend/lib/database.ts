@@ -1,53 +1,35 @@
-import { mkdirSync } from "node:fs";
-import { homedir } from "node:os";
-import { dirname, join, resolve } from "node:path";
-import { DatabaseSync } from "node:sqlite";
+import type { ISql } from "postgres";
 import { FormError } from "./forms";
 
-const cache = globalThis as typeof globalThis & { haloFormsDatabase?: DatabaseSync };
+type SubmissionOptions = { userId?: number | null; createdAt?: Date; queueConfirmation?: boolean };
+type Confirmation = { confirmation_due_at: Date | null; confirmation_sent_at: Date | null };
 
-function database(): DatabaseSync {
-  if (cache.haloFormsDatabase) return cache.haloFormsDatabase;
-  const filename = resolve(process.env.HALOLAB_DB_PATH || join(homedir(), ".halolab", "submissions.sqlite"));
-  mkdirSync(dirname(filename), { recursive: true, mode: 0o700 });
-  const db = new DatabaseSync(filename);
-  try {
-    db.exec(`
-      PRAGMA busy_timeout = 5000;
-      PRAGMA journal_mode = WAL;
-      CREATE TABLE IF NOT EXISTS submissions (
-        kind TEXT NOT NULL CHECK (kind IN ('contact', 'referral')),
-        request_key TEXT NOT NULL,
-        payload TEXT NOT NULL,
-        created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
-        PRIMARY KEY (kind, request_key)
-      );
-      CREATE TABLE IF NOT EXISTS newsletter_subscribers (
-        email TEXT NOT NULL PRIMARY KEY,
-        created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
-      );
-    `);
-    cache.haloFormsDatabase = db;
-    return db;
-  } catch (error) {
-    db.close();
-    throw error;
-  }
+export async function saveSubmission(
+  sql: ISql,
+  kind: "contact" | "referral",
+  key: string,
+  fields: Record<string, string>,
+  { userId = null, createdAt, queueConfirmation = false }: SubmissionOptions = {},
+) {
+  const payload = sql.json(fields);
+  const [inserted] = await sql<Confirmation[]>`
+    INSERT INTO halolab.submissions (kind, request_key, payload, user_id, created_at, confirmation_due_at)
+    VALUES (${kind}, ${key}, ${payload}, ${userId}, coalesce(${createdAt ?? null}::timestamptz, now()),
+            ${queueConfirmation ? sql`now()` : null})
+    ON CONFLICT (kind, request_key) DO NOTHING RETURNING confirmation_due_at, confirmation_sent_at
+  `;
+  if (inserted) return inserted;
+  const [same] = await sql<Confirmation[]>`
+    SELECT confirmation_due_at, confirmation_sent_at FROM halolab.submissions WHERE kind = ${kind} AND request_key = ${key}
+    AND payload = ${payload} AND user_id IS NOT DISTINCT FROM ${userId}::integer
+  `;
+  if (!same) throw new FormError("This submission key was already used for another request.", 409);
+  return same;
 }
 
-export function saveSubmission(kind: "contact" | "referral", key: string, fields: Record<string, string>) {
-  const db = database();
-  const payload = JSON.stringify(fields);
-  const result = db.prepare(`
-    INSERT INTO submissions (kind, request_key, payload) VALUES (?, ?, ?)
-    ON CONFLICT (kind, request_key) DO NOTHING
-  `).run(kind, key, payload);
-  if (!result.changes) {
-    const saved = db.prepare("SELECT payload FROM submissions WHERE kind = ? AND request_key = ?").get(kind, key);
-    if (saved?.payload !== payload) throw new FormError("This submission key was already used for another request.", 409);
-  }
-}
-
-export function subscribe(address: string) {
-  database().prepare("INSERT INTO newsletter_subscribers (email) VALUES (?) ON CONFLICT (email) DO NOTHING").run(address);
+export async function subscribe(sql: ISql, address: string, createdAt: Date | null = null) {
+  await sql`
+    INSERT INTO halolab.newsletter_subscribers (email, created_at)
+    VALUES (${address}, coalesce(${createdAt}::timestamptz, now())) ON CONFLICT (email) DO NOTHING
+  `;
 }
