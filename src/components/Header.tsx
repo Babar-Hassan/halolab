@@ -196,14 +196,14 @@ export default function Header({ light = false, hideOnScroll = false }: { light?
 
   return (
     <>
-      {/* Subtle dark backdrop when desktop mega menu (Services/Industries) or mobile drawer is open */}
-      {(activeMenu === "services" || activeMenu === "industries" || mobileOpen) && (
-        <div
-          onClick={closeMenus}
-          className="fixed inset-0 z-40 bg-[#02021e]/35 transition-opacity"
-          aria-hidden="true"
-        />
-      )}
+      {/* The page dims and blurs under an open menu with a .5s fade, like halo-lab.com */}
+      <div
+        onClick={closeMenus}
+        className={`fixed inset-0 z-40 bg-[#02021e]/40 backdrop-blur-[45px] transition-opacity duration-500 motion-reduce:transition-none ${
+          activeMenu || mobileOpen ? "opacity-100" : "pointer-events-none opacity-0"
+        }`}
+        aria-hidden="true"
+      />
 
       <header
         ref={headerRef}
@@ -236,7 +236,7 @@ export default function Header({ light = false, hideOnScroll = false }: { light?
           </a>
 
           {/* Zone 2: Primary Desktop Navigation (992px+ matching Halo Lab) */}
-          <nav aria-label="Main navigation" className={`hidden min-[992px]:flex items-stretch gap-12 text-sm font-medium tracking-[.04em] ${lightHeader ? "header-nav-light text-red-600" : "text-red-500"}`}>
+          <nav aria-label="Main navigation" className={`hidden min-[992px]:flex items-stretch gap-12 text-sm font-medium tracking-[.04em] ${lightHeader ? "header-nav-light text-white" : "text-white"}`}>
             <DesktopDropdown menu="services" activeMenu={activeMenu} onChange={setActiveMenu}>
               <ServicesMenu />
             </DesktopDropdown>
@@ -246,7 +246,7 @@ export default function Header({ light = false, hideOnScroll = false }: { light?
 
             <a
               href="/projects"
-              className="inline-flex items-center py-1.5 uppercase hover:text-red-300 cursor-pointer"
+              className="inline-flex items-center py-1.5 uppercase hover:text-white/70 cursor-pointer"
             >
               <span className="halo-roll-link" data-roll="Projects">
                 <span>Projects</span>
