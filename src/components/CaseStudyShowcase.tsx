@@ -271,7 +271,7 @@ export default function CaseStudyShowcase({ onSelectCaseStudy }: CaseStudyShowca
               <div className="relative h-[1em] overflow-hidden w-[0.65em]">
                 <div
                   className="transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
-                  style={{ transform: `translateY(${-activeIndex * 100}%)` }}
+                  style={{ transform: `translateY(${-activeIndex}em)` }}
                 >
                   {CASE_STUDIES.map((s, idx) => (
                     <div

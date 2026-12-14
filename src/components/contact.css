@@ -149,6 +149,46 @@
 .contact-account :is(td, th) {
   padding: 0.25rem;
 }
+.auth-main {
+  width: 28rem;
+  max-width: 100%;
+}
+.auth-card {
+  min-height: 0;
+}
+.auth-card .auth-fields {
+  grid-template-columns: minmax(0, 1fr);
+  margin-bottom: 1rem;
+}
+.auth-note {
+  margin: 0 0 1rem;
+  font-size: 0.875rem;
+}
+.auth-switch {
+  margin-top: 1.25rem;
+}
+.auth-note a {
+  color: var(--blue);
+}
+.auth-note a:hover {
+  text-decoration: underline;
+}
+.contact-account-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.contact-account-buttons a {
+  padding: 0.5rem 1.25rem;
+  border: 1px solid var(--blue);
+  border-radius: 999px;
+  color: var(--blue);
+  font-weight: 500;
+}
+.contact-account-buttons a:first-child {
+  background: var(--blue);
+  color: white;
+}
 .contact-form {
   display: flex;
   flex: 1;

@@ -33,7 +33,7 @@ export default defineConfig(() => {
           const routes = [
             ...SERVICE_LINKS, ...STUDIO_LINKS, ...RELATED_ARTICLES,
             ...Object.values(FOOTER_INFO_PATHS).map(href => ({ href })),
-            { href: '/projects' }, { href: '/contacts' },
+            { href: '/projects' }, { href: '/contacts' }, { href: '/login' }, { href: '/signup' },
           ];
           const template = typeof index.source === 'string' ? index.source : new TextDecoder().decode(index.source);
           for (const route of routes) {

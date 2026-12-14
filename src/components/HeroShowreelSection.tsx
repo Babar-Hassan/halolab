@@ -136,12 +136,12 @@ export default function HeroShowreelSection({
       <section
         id="hero"
         ref={heroSectionRef}
-        className="relative h-[calc(100vh-5.5rem)] min-h-[38rem] max-h-[62rem] flex flex-col justify-end overflow-hidden pb-14 lg:pb-20"
+        className="relative h-[36rem] md:h-[calc(100vh-5.5rem)] md:min-h-[38rem] max-h-[62rem] flex flex-col justify-end overflow-hidden pb-6 md:pb-14 lg:pb-20"
       >
         <Starfield />
 
         {/* Exact Halo Lab Hand Alignment: Top-anchored box with centered orb above H1 */}
-        <div className="absolute inset-x-0 top-0 h-[66%] md:h-[68%] flex items-end justify-center pointer-events-none select-none overflow-hidden">
+        <div className="absolute inset-x-0 top-0 h-[56%] md:h-[68%] flex items-end justify-center pointer-events-none select-none overflow-hidden">
           <div
             ref={lottieRef}
             className={`hidden md:block h-[calc(100%-4.5rem)] lg:h-[calc(100%-6rem)] mt-[4.5rem] lg:mt-[6rem] ml-[4.5rem] lg:ml-[7.5rem] aspect-[630/350] transition-opacity duration-500 ${
@@ -158,7 +158,7 @@ export default function HeroShowreelSection({
           <img
             src="/images/home-hero-hand.avif"
             alt="3D illuminated hand holding a glowing orb"
-            className="md:hidden w-[23rem] max-w-none object-contain self-start -mt-4 translate-x-4"
+            className="md:hidden w-[26rem] max-w-none h-auto object-contain self-end translate-x-4"
           />
         </div>
 

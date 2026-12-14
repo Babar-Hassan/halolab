@@ -24,6 +24,10 @@ async function loadPage() {
     const { default: ContactPage } = await import("./components/ContactPage");
     return <ContactPage />;
   }
+  if (path === "/login" || path === "/signup") {
+    const { default: AuthPage } = await import("./components/AuthPage");
+    return <AuthPage mode={path === "/login" ? "login" : "register"} />;
+  }
   const loadInformationPage = informationPages[path];
   if (loadInformationPage) {
     const { default: Page } = await loadInformationPage();

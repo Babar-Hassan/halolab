@@ -246,6 +246,18 @@ export default function Header({ light = false, hideOnScroll = false }: { light?
           {/* Zone 3: Contact Us Pill + Burger */}
           <div className="flex items-center gap-3 shrink-0">
             <a
+              href="/login"
+              className={`hidden min-[992px]:inline-flex items-center h-10 px-3 text-sm font-medium uppercase tracking-[0.06em] hover:opacity-70 transition-opacity ${lightHeader ? "text-[#02021e]" : "text-white/85"}`}
+            >
+              Log in
+            </a>
+            <a
+              href="/signup"
+              className={`hidden min-[992px]:inline-flex items-center h-10 px-5 rounded-full border text-sm font-medium uppercase tracking-[0.06em] transition-colors ${lightHeader ? "border-[#02021e]/40 text-[#02021e] hover:bg-[#02021e] hover:text-white" : "border-white/40 text-white hover:bg-white hover:text-[#02021e]"}`}
+            >
+              Sign up
+            </a>
+            <a
               href="/contacts"
               onMouseEnter={() => penAnim.current?.play()}
               onMouseLeave={() => penAnim.current?.stop()}
@@ -320,6 +332,11 @@ export default function Header({ light = false, hideOnScroll = false }: { light?
                     <span>Studio</span>
                     <ChevronRight className="w-6 h-6 text-[#02021e]" />
                   </button>
+
+                  <div className="flex gap-3 pt-5 mt-3 border-t border-[#02021e]/10">
+                    <a href="/login" className="flex-1 text-center py-3 rounded-full border border-[#02021e]/20 text-base font-medium text-[#02021e]">Log in</a>
+                    <a href="/signup" className="flex-1 text-center py-3 rounded-full bg-[#02021e] text-base font-medium text-white">Sign up</a>
+                  </div>
                 </div>
               ) : (
                 <div>
