@@ -9,9 +9,11 @@ interface DropdownProps {
   activeMenu: MenuKey | null;
   onChange: (menu: MenuKey | null) => void;
   children: ReactNode;
+  /** Switching straight between two big menus: swap the panel with no fade or tilt. */
+  instant?: boolean;
 }
 
-export function DesktopDropdown({ menu, activeMenu, onChange, children }: DropdownProps) {
+export function DesktopDropdown({ menu, activeMenu, onChange, children, instant = false }: DropdownProps) {
   const open = activeMenu === menu;
   const trigger = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLDivElement>(null);
@@ -23,11 +25,16 @@ export function DesktopDropdown({ menu, activeMenu, onChange, children }: Dropdo
 
   return (
     <div
+      data-nav-dropdown=""
       className={`flex items-stretch ${menu === "studio" ? "relative" : ""}`}
       onPointerEnter={(event) => {
         if (event.pointerType !== "touch") onChange(menu);
       }}
       onPointerLeave={(event) => {
+        // Crossing the gap to a neighbouring nav item keeps the menu open (the nav's own leave handler
+        // closes it when the pointer really leaves), so Services -> Industries swaps without a flicker.
+        const next = event.relatedTarget;
+        if (next instanceof Node && event.currentTarget.closest("nav")?.contains(next)) return;
         if (
           open &&
           event.pointerType !== "touch" &&
@@ -71,7 +78,7 @@ export function DesktopDropdown({ menu, activeMenu, onChange, children }: Dropdo
         id={`nav-${menu}`}
         ref={panel}
         inert={!open}
-        className={`desktop-menu ${menu === "studio" ? "is-small" : ""} ${open ? "is-open" : ""} absolute top-full left-1/2 -translate-x-1/2 pt-3.5 ${panelWidth} normal-case tracking-normal text-[#02021e]`}
+        className={`desktop-menu ${menu === "studio" ? "is-small" : ""} ${open ? "is-open" : ""} ${instant ? "is-instant" : ""} absolute top-full left-1/2 -translate-x-1/2 pt-3.5 ${panelWidth} normal-case tracking-normal text-[#02021e]`}
       >
         <div
           data-lenis-prevent

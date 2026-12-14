@@ -107,6 +107,29 @@ export default function Header({ light = false, hideOnScroll = false }: { light?
   // Log in / Sign up are only for visitors who aren't signed in.
   const [loggedIn, setLoggedIn] = useState(false);
 
+  // Like halo-lab.com there is one menu: moving from Services to Industries swaps the panel in place
+  // (no second tilt-in), and a short grace period on leaving stops the menu closing while the pointer
+  // crosses the gap between two nav links.
+  const prevMenu = useRef<MenuKey | null>(null);
+  const closeTimer = useRef<number | undefined>(undefined);
+  const switching =
+    activeMenu !== null &&
+    prevMenu.current !== null &&
+    prevMenu.current !== activeMenu &&
+    activeMenu !== "studio" &&
+    prevMenu.current !== "studio";
+
+  useEffect(() => {
+    prevMenu.current = activeMenu;
+  });
+  useEffect(() => () => window.clearTimeout(closeTimer.current), []);
+
+  function changeMenu(menu: MenuKey | null) {
+    window.clearTimeout(closeTimer.current);
+    if (menu === null) closeTimer.current = window.setTimeout(() => setActiveMenu(null), 120);
+    else setActiveMenu(menu);
+  }
+
   const penRef = useRef<HTMLDivElement>(null);
   const penAnim = useRef<AnimationItem | null>(null);
   const headerRef = useRef<HTMLElement>(null);
@@ -128,6 +151,7 @@ export default function Header({ light = false, hideOnScroll = false }: { light?
   }
 
   function closeMenus() {
+    window.clearTimeout(closeTimer.current);
     setActiveMenu(null);
     setMobileOpen(false);
     setMobileSubmenu(null);
@@ -236,11 +260,20 @@ export default function Header({ light = false, hideOnScroll = false }: { light?
           </a>
 
           {/* Zone 2: Primary Desktop Navigation (992px+ matching Halo Lab) */}
-          <nav aria-label="Main navigation" className={`hidden min-[992px]:flex items-stretch gap-12 text-sm font-medium tracking-[.04em] ${lightHeader ? "header-nav-light text-white" : "text-white"}`}>
-            <DesktopDropdown menu="services" activeMenu={activeMenu} onChange={setActiveMenu}>
+          <nav
+            aria-label="Main navigation"
+            onPointerLeave={(event) => {
+              if (event.pointerType !== "touch") changeMenu(null);
+            }}
+            onPointerOver={(event) => {
+              // Hovering a plain nav link (Projects) closes an open menu, like halo-lab.com.
+              const target = event.target as Element;
+              if (event.pointerType !== "touch" && !target.closest("[data-nav-dropdown]") && target.closest("a")) changeMenu(null);
+            }} className={`hidden min-[992px]:flex items-stretch gap-12 text-sm font-medium tracking-[.04em] ${lightHeader ? "header-nav-light text-white" : "text-white"}`}>
+            <DesktopDropdown menu="services" activeMenu={activeMenu} onChange={changeMenu} instant={switching}>
               <ServicesMenu />
             </DesktopDropdown>
-            <DesktopDropdown menu="industries" activeMenu={activeMenu} onChange={setActiveMenu}>
+            <DesktopDropdown menu="industries" activeMenu={activeMenu} onChange={changeMenu} instant={switching}>
               <IndustriesMenu />
             </DesktopDropdown>
 
@@ -253,7 +286,7 @@ export default function Header({ light = false, hideOnScroll = false }: { light?
               </span>
             </a>
 
-            <DesktopDropdown menu="studio" activeMenu={activeMenu} onChange={setActiveMenu}>
+            <DesktopDropdown menu="studio" activeMenu={activeMenu} onChange={changeMenu}>
               {STUDIO_ITEMS.map(({ href, title, Icon }) => (
                 <a
                   key={href}

@@ -247,6 +247,10 @@ body {
   transform: perspective(var(--menu-perspective)) rotateX(0);
   transition: opacity .2s, transform .5s, visibility 0s;
 }
+.desktop-menu.is-instant,
+.desktop-menu.is-instant.is-open {
+  transition: none;
+}
 @media (prefers-reduced-motion: reduce) {
   .desktop-menu,
   .desktop-menu.is-open {
