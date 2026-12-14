@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ArrowUpRight, ChevronRight } from "lucide-react";
 import lottie from "lottie-web";
 import gsap from "gsap";
@@ -7,15 +7,14 @@ import { HOME_SERVICE_GROUPS } from "../data/haloContent";
 
 gsap.registerPlugin(ScrollTrigger);
 
+// Last known mouse position, kept for the whole page so a row's preview can sit on the cursor
+// even when the row only becomes hovered because the page scrolled under a still mouse.
+const pointer = { x: 0, y: 0 };
+
 export default function ServicesSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const diamondRef = useRef<HTMLDivElement>(null);
   const [diamondLoaded, setDiamondLoaded] = useState(false);
-  const [hoveredPreview, setHoveredPreview] = useState<{
-    href: string;
-    x: number;
-    y: number;
-  } | null>(null);
 
   useEffect(() => {
     if (!diamondRef.current || !sectionRef.current) return;
@@ -48,17 +47,36 @@ export default function ServicesSection() {
     };
   }, []);
 
-  const handleRowMouseMove = (
-    e: React.MouseEvent<HTMLAnchorElement>,
-    href: string
-  ) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    setHoveredPreview({
-      href,
-      x: e.clientX - rect.left,
-      y: e.clientY - rect.top,
-    });
-  };
+  useEffect(() => {
+    const track = (event: PointerEvent) => {
+      pointer.x = event.clientX;
+      pointer.y = event.clientY;
+    };
+    window.addEventListener("pointermove", track, { passive: true });
+    return () => window.removeEventListener("pointermove", track);
+  }, []);
+
+  // Like halo-lab.com: each column's heading fades in, then the row lines draw in from the left
+  // and the row text fades up, one after another (100ms apart) as the column scrolls into view.
+  useLayoutEffect(() => {
+    if (!sectionRef.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const ctx = gsap.context(() => {
+      gsap.utils.toArray<HTMLElement>("[data-col]").forEach((col) => {
+        const head = col.querySelector("[data-head]");
+        const lines = col.querySelectorAll("[data-line]");
+        const texts = col.querySelectorAll("[data-row-text]");
+        gsap.set(head, { opacity: 0 });
+        gsap.set(lines, { scaleX: 0, transformOrigin: "left center" });
+        gsap.set(texts, { opacity: 0 });
+        gsap
+          .timeline({ scrollTrigger: { trigger: col, start: "top 80%", once: true } })
+          .to(head, { opacity: 1, duration: 0.4, ease: "power1.out" }, 0)
+          .to(lines, { scaleX: 1, duration: 0.4, stagger: 0.1, ease: "power2.out" }, 0)
+          .to(texts, { opacity: 1, duration: 0.4, stagger: 0.1, ease: "power1.out" }, 0);
+      });
+    }, sectionRef);
+    return () => ctx.revert();
+  }, []);
 
   return (
     <section
@@ -102,50 +120,94 @@ export default function ServicesSection() {
         {/* Design & Development Columns */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-16">
           {HOME_SERVICE_GROUPS.map((group) => (
-            <div key={group.href}>
-              <h3 className="mb-8 text-[2rem] lg:text-[2.5rem] font-semibold tracking-[-0.02em]">
-                <a href={group.href} className="group flex items-center justify-between">
+            <div key={group.href} data-col>
+              <h3 className="mb-6 lg:mb-8 text-[2rem] lg:text-[2.5rem] font-semibold tracking-[-0.02em]">
+                <a href={group.href} data-head className="group flex items-center justify-between">
                   {group.title}
                   <span className="flex items-center gap-3" aria-hidden="true">
-                    <span className="w-10 h-10 rounded-full bg-[#02021e] text-white flex items-center justify-center group-hover:bg-[#3719ca] transition-colors">
-                      <ArrowUpRight className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    {/* Hollow circle; on hover navy grows from the centre and the arrow swaps diagonally. */}
+                    <span className="relative flex size-8 sm:size-10 lg:size-14 items-center justify-center overflow-hidden rounded-full border border-[#02021e]/30 text-[#02021e] transition-all duration-[400ms] group-hover:border-transparent group-hover:text-white group-focus-visible:border-transparent group-focus-visible:text-white">
+                      <span className="absolute inset-0 scale-0 rounded-full bg-[#02021e] transition-transform duration-300 group-hover:scale-100 group-focus-visible:scale-100" />
+                      <ArrowUpRight className="relative z-10 size-5 lg:size-6 transition-transform duration-[400ms] ease-[cubic-bezier(.215,.61,.355,1)] group-hover:translate-x-[180%] group-hover:-translate-y-[180%] group-focus-visible:translate-x-[180%] group-focus-visible:-translate-y-[180%] motion-reduce:transition-none" />
+                      <ArrowUpRight className="absolute z-10 size-5 lg:size-6 -translate-x-[180%] translate-y-[180%] transition-transform duration-[400ms] ease-[cubic-bezier(.215,.61,.355,1)] group-hover:translate-x-0 group-hover:translate-y-0 group-focus-visible:translate-x-0 group-focus-visible:translate-y-0 motion-reduce:transition-none" />
                     </span>
-                    <img src={group.illustration} alt="" className="w-12 h-12 object-contain" />
+                    <img src={group.illustration} alt="" className="size-8 sm:size-10 lg:size-14 rounded-full object-contain" />
                   </span>
                 </a>
               </h3>
 
-              <div className="divide-y divide-[#02021e]/20 border-y border-[#02021e]/20">
+              <div className="relative">
                 {group.services.map((service) => (
-                  <a
-                    key={service.href}
-                    href={service.href}
-                    onMouseMove={(e) => handleRowMouseMove(e, service.href)}
-                    onMouseLeave={() => setHoveredPreview(null)}
-                    className="group relative w-full min-h-[4.75rem] py-4 flex items-center justify-between text-left"
-                  >
-                    <span className="flex items-center gap-2 text-lg lg:text-xl font-medium group-hover:translate-x-1.5 transition-transform duration-200">
-                      {service.title}
-                      <ChevronRight aria-hidden="true" className="w-4 h-4 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 group-hover:translate-x-1 transition-all" />
-                    </span>
-                    {hoveredPreview?.href === service.href && (
-                      <span
-                        className="hidden lg:block pointer-events-none absolute z-40 w-56 h-40 rounded-xl overflow-hidden shadow-2xl border border-[#02021e]/10 bg-white -translate-y-1/2"
-                        style={{
-                          left: `${Math.min(340, Math.max(180, hoveredPreview.x + 32))}px`,
-                          top: `${hoveredPreview.y}px`,
-                        }}
-                      >
-                        <img src={service.preview} alt="" className="w-full h-full object-cover" />
-                      </span>
-                    )}
-                  </a>
+                  <ServiceRow key={service.href} service={service} />
                 ))}
+                <span data-line className="absolute inset-x-0 bottom-0 h-px bg-[#02021e]/30" aria-hidden="true" />
               </div>
             </div>
           ))}
         </div>
       </div>
     </section>
+  );
+}
+
+type ServiceRowProps = { service: { title: string; href: string; preview: string } };
+
+function ServiceRow({ service }: ServiceRowProps) {
+  const row = useRef<HTMLAnchorElement>(null);
+  const preview = useRef<HTMLSpanElement>(null);
+
+  // The preview sits on the cursor itself (centred). It is re-placed when the mouse enters or moves
+  // and also when the page scrolls, because a scroll can put a new row under a mouse that did not move.
+  const place = () => {
+    if (!row.current || !preview.current) return;
+    const rect = row.current.getBoundingClientRect();
+    preview.current.style.setProperty(
+      "transform",
+      `translate3d(${pointer.x - rect.left}px, ${pointer.y - rect.top}px, 0) translate(-50%, -50%)`,
+    );
+  };
+
+  useEffect(() => {
+    const onScroll = () => {
+      if (row.current?.matches(":hover")) place();
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  return (
+    <a
+      ref={row}
+      href={service.href}
+      onMouseEnter={(event) => {
+        pointer.x = event.clientX;
+        pointer.y = event.clientY;
+        place();
+      }}
+      onMouseMove={(event) => {
+        pointer.x = event.clientX;
+        pointer.y = event.clientY;
+        place();
+      }}
+      className="group relative flex min-h-[3rem] sm:min-h-[3.875rem] lg:min-h-[4.75rem] items-stretch text-left"
+    >
+      <span data-line className="absolute inset-x-0 top-0 h-px bg-[#02021e]/30" aria-hidden="true" />
+      <span data-row-text className="flex items-center gap-1 py-4 pr-6 text-sm sm:text-base lg:text-xl font-medium">
+        {service.title}
+        {/* The text stays put; only a small chevron slides in from the left. */}
+        <span className="size-4 overflow-hidden" aria-hidden="true">
+          <ChevronRight className="size-4 -translate-x-full transition-transform duration-300 group-hover:translate-x-0 group-focus-visible:translate-x-0 motion-reduce:transition-none" />
+        </span>
+      </span>
+      <span ref={preview} className="pointer-events-none absolute left-0 top-0 z-20 hidden md:block" aria-hidden="true">
+        {/* Revealed from the bottom, straightening up from a tilt: slower in (.4s), quicker out (.2s).
+            It shows on the row but folds away again while the cursor is over the title text. */}
+        <img
+          src={service.preview}
+          alt=""
+          className="block w-[9.75rem] h-auto origin-bottom -rotate-[9deg] scale-[.8] [clip-path:inset(100%_0_0)] transition-[clip-path,rotate,scale] duration-200 ease-[ease] group-hover:rotate-0 group-hover:scale-100 group-hover:[clip-path:inset(0)] group-hover:duration-[400ms] group-focus-visible:rotate-0 group-focus-visible:scale-100 group-focus-visible:[clip-path:inset(0)] group-has-[[data-row-text]:hover]:-rotate-[9deg] group-has-[[data-row-text]:hover]:scale-[.8] group-has-[[data-row-text]:hover]:[clip-path:inset(100%_0_0)] group-has-[[data-row-text]:hover]:duration-200 motion-reduce:transition-none"
+        />
+      </span>
+    </a>
   );
 }

@@ -4,13 +4,13 @@ import { AWARDS, LOVE_LETTERS } from "../data/haloContent";
 import "./loveLetters.css";
 
 const total = LOVE_LETTERS.length;
-const firstReview = Math.max(0, LOVE_LETTERS.findIndex((review) => review.id === "marshall"));
 
 export default function LoveLettersSection() {
-  const [active, setActive] = useState(firstReview);
+  const [active, setActive] = useState(0);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
 
-  const move = (step: number) => setActive((index) => (index + step + total) % total);
+  // Like halo-lab.com the deck does not wrap: the first review has no previous arrow and the last has no next one.
+  const move = (step: number) => setActive((index) => Math.min(total - 1, Math.max(0, index + step)));
 
   function finishSwipe(event: TouchEvent) {
     const start = touchStart.current;
@@ -39,8 +39,7 @@ export default function LoveLettersSection() {
           onTouchCancel={() => { touchStart.current = null; }}
         >
           {LOVE_LETTERS.map((review, index) => {
-            const forward = (index - active + total) % total;
-            const offset = forward > total / 2 ? forward - total : forward;
+            const offset = index - active;
 
             return (
               <figure
@@ -72,8 +71,8 @@ export default function LoveLettersSection() {
         </div>
 
         <div className="love-letters__arrows">
-          <button type="button" onClick={() => move(-1)} aria-label="Previous testimonial"><ChevronLeft aria-hidden="true" /></button>
-          <button type="button" onClick={() => move(1)} aria-label="Next testimonial"><ChevronRight aria-hidden="true" /></button>
+          <button type="button" onClick={() => move(-1)} disabled={active === 0} aria-label="Previous testimonial"><ChevronLeft aria-hidden="true" /></button>
+          <button type="button" onClick={() => move(1)} disabled={active === total - 1} aria-label="Next testimonial"><ChevronRight aria-hidden="true" /></button>
         </div>
 
         <div className="love-letters__awards">
