@@ -52,7 +52,7 @@ export function DesktopDropdown({ menu, activeMenu, onChange, children }: Dropdo
         ref={trigger}
         aria-expanded={open}
         aria-controls={`nav-${menu}`}
-        className={`group flex items-center gap-1.5 uppercase cursor-pointer hover:text-white ${open ? "text-white" : ""}`}
+        className={`group flex items-center gap-1.5 uppercase cursor-pointer transition-colors duration-200 hover:text-white ${open ? "text-white" : ""}`}
         onClick={(event) => {
           const mouseClick =
             event.nativeEvent instanceof PointerEvent && event.nativeEvent.pointerType === "mouse";
@@ -70,8 +70,8 @@ export function DesktopDropdown({ menu, activeMenu, onChange, children }: Dropdo
       <div
         id={`nav-${menu}`}
         ref={panel}
-        hidden={!open}
-        className={`absolute top-full left-1/2 -translate-x-1/2 pt-3.5 ${panelWidth} normal-case tracking-normal text-[#02021e]`}
+        inert={!open}
+        className={`desktop-menu ${menu === "studio" ? "is-small" : ""} ${open ? "is-open" : ""} absolute top-full left-1/2 -translate-x-1/2 pt-3.5 ${panelWidth} normal-case tracking-normal text-[#02021e]`}
       >
         <div
           data-lenis-prevent

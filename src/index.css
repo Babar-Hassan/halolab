@@ -225,16 +225,34 @@ body {
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .desktop-menu-card {
-    transform-origin: top;
-    animation: header-menu-in .18s ease-out;
-  }
+/* Header dropdowns, same motion as halo-lab.com: the panel fades in (.2s) while it
+   tilts up from rotateX(-5deg) (.5s) around its top edge. It stays mounted so the
+   close can animate too; visibility keeps it out of reach once the fade is done. */
+.desktop-menu {
+  --menu-perspective: 800px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform-origin: 50% 0;
+  transform: perspective(var(--menu-perspective)) rotateX(-5deg);
+  transition: opacity .2s, transform .5s, visibility 0s linear .5s;
 }
-
-@keyframes header-menu-in {
-  from { opacity: 0; transform: translateY(-.3rem); }
-  to { opacity: 1; transform: translateY(0); }
+.desktop-menu.is-small {
+  --menu-perspective: 250px;
+}
+.desktop-menu.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: perspective(var(--menu-perspective)) rotateX(0);
+  transition: opacity .2s, transform .5s, visibility 0s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .desktop-menu,
+  .desktop-menu.is-open {
+    transform: none;
+    transition: opacity .01s, visibility 0s;
+  }
 }
 
 /* Header Contact Button conic spinning glow ring & lavender halo */
