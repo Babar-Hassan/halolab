@@ -104,11 +104,28 @@ export default function Header({ light = false, hideOnScroll = false }: { light?
   const [activeMenu, setActiveMenu] = useState<MenuKey | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileSubmenu, setMobileSubmenu] = useState<MenuKey | null>(null);
+  // Log in / Sign up are only for visitors who aren't signed in.
+  const [loggedIn, setLoggedIn] = useState(false);
 
   const penRef = useRef<HTMLDivElement>(null);
   const penAnim = useRef<AnimationItem | null>(null);
   const headerRef = useRef<HTMLElement>(null);
   const lightHeader = light && !scrolled;
+
+  async function logOut() {
+    try {
+      await fetch("/api/auth/logout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: "{}",
+      });
+    } catch {
+      return;
+    }
+    setLoggedIn(false);
+    closeMenus();
+    if (window.location.pathname === "/contacts" || window.location.pathname === "/contacts/") window.location.reload();
+  }
 
   function closeMenus() {
     setActiveMenu(null);
@@ -131,6 +148,13 @@ export default function Header({ light = false, hideOnScroll = false }: { light?
     onScroll();
     return () => window.removeEventListener("scroll", onScroll);
   }, [hideOnScroll]);
+
+  useEffect(() => {
+    fetch("/api/auth/session", { cache: "no-store" })
+      .then((response) => response.json())
+      .then((result) => setLoggedIn(result?.ok === true && Boolean(result.account)))
+      .catch(() => {});
+  }, []);
 
   useEffect(() => {
     if (!penRef.current) return;
@@ -245,6 +269,8 @@ export default function Header({ light = false, hideOnScroll = false }: { light?
 
           {/* Zone 3: Contact Us Pill + Burger */}
           <div className="flex items-center gap-3 shrink-0">
+            {!loggedIn && (
+            <>
             <a
               href="/login"
               className={`hidden min-[992px]:inline-flex items-center h-10 px-3 text-sm font-medium uppercase tracking-[0.06em] hover:opacity-70 transition-opacity ${lightHeader ? "text-[#02021e]" : "text-white/85"}`}
@@ -257,6 +283,17 @@ export default function Header({ light = false, hideOnScroll = false }: { light?
             >
               Sign up
             </a>
+            </>
+            )}
+            {loggedIn && (
+              <button
+                type="button"
+                onClick={logOut}
+                className={`hidden min-[992px]:inline-flex items-center h-10 px-5 rounded-full border text-sm font-medium uppercase tracking-[0.06em] cursor-pointer transition-colors ${lightHeader ? "border-[#02021e]/40 text-[#02021e] hover:bg-[#02021e] hover:text-white" : "border-white/40 text-white hover:bg-white hover:text-[#02021e]"}`}
+              >
+                Log out
+              </button>
+            )}
             <a
               href="/contacts"
               onMouseEnter={() => penAnim.current?.play()}
@@ -333,10 +370,17 @@ export default function Header({ light = false, hideOnScroll = false }: { light?
                     <ChevronRight className="w-6 h-6 text-[#02021e]" />
                   </button>
 
+                  {!loggedIn && (
                   <div className="flex gap-3 pt-5 mt-3 border-t border-[#02021e]/10">
                     <a href="/login" className="flex-1 text-center py-3 rounded-full border border-[#02021e]/20 text-base font-medium text-[#02021e]">Log in</a>
                     <a href="/signup" className="flex-1 text-center py-3 rounded-full bg-[#02021e] text-base font-medium text-white">Sign up</a>
                   </div>
+                  )}
+                  {loggedIn && (
+                    <div className="pt-5 mt-3 border-t border-[#02021e]/10">
+                      <button type="button" onClick={logOut} className="w-full text-center py-3 rounded-full border border-[#02021e]/20 text-base font-medium text-[#02021e] cursor-pointer">Log out</button>
+                    </div>
+                  )}
                 </div>
               ) : (
                 <div>
