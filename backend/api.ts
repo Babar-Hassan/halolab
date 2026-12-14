@@ -1,6 +1,6 @@
 import cookieParser from "cookie-parser";
 import express, { type ErrorRequestHandler, type Request, type Response } from "express";
-import { login, logout, register, resendVerification, verifyEmail } from "./lib/auth";
+import { login, logout, register, resendVerification, verifyCode } from "./lib/auth";
 import { subscribe } from "./lib/database";
 import { database } from "./supabase";
 import { email, sendApiError } from "./lib/forms";
@@ -49,15 +49,9 @@ postForm("/newsletter", "4kb", async fields => {
 postForm("/referrals", "16kb", submitReferral);
 postForm("/auth/register", "4kb", register, "Couldn’t create your account. Please try again.");
 postForm("/auth/resend", "4kb", resendVerification, "Couldn’t send the email. Please try again.");
+postForm("/auth/verify", "4kb", verifyCode, "Couldn’t verify the code. Please try again.");
 postForm("/auth/login", "4kb", login, "Couldn’t log in. Please try again.");
 postForm("/auth/logout", "4kb", logout, "Couldn’t log out. Please try again.");
-api.get("/auth/verify", async (req, res) => {
-  try {
-    await verifyEmail(req, res);
-  } catch (error) {
-    sendApiError(res, error, "Couldn’t verify your email. Please try again.");
-  }
-});
 api.all("/auth/session", session);
 api.use((_req, res) => res.status(404).json({ error: "API endpoint not found." }));
 

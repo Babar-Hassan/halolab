@@ -1,4 +1,5 @@
-import { createHash, randomBytes, scrypt, timingSafeEqual } from "node:crypto";
+import { createHash, randomBytes, randomInt, scrypt, timingSafeEqual } from "node:crypto";
+import { resolveMx } from "node:dns/promises";
 import type { Request, Response } from "express";
 import type { ISql } from "postgres";
 import { MAX_PASSWORD_LENGTH, MIN_PASSWORD_LENGTH, type ContactAccount } from "../../src/data/contactAccount";
@@ -89,77 +90,101 @@ async function startSession(req: Request, res: Response, address: string, getUse
   return { account };
 }
 
-const VERIFY_HOURS = 24;
+const CODE_MINUTES = 10;
+const MAX_CODE_ATTEMPTS = 5;
+const CHECK_INBOX = "We’ve emailed you a 6-digit code. Enter it below to finish signing up.";
 
-function appUrl(req: Request) {
-  const configured = process.env.APP_URL?.trim().replace(/\/+$/, "");
-  return configured || `${req.protocol}://${req.get("host")}`;
+function codeHash(address: string, code: string) {
+  return createHash("sha256").update(`${address}:${code}`).digest("hex");
 }
 
-async function sendVerification(req: Request, address: string, token: string) {
-  const link = `${appUrl(req)}/api/auth/verify?token=${token}`;
+async function hasMailServer(address: string) {
+  try {
+    return (await resolveMx(address.split("@")[1])).length > 0;
+  } catch (error) {
+    const { code } = error as { code?: string };
+    if (code === "ENOTFOUND" || code === "ENODATA") return false;
+    return true; // DNS trouble on our side: don't block the visitor
+  }
+}
+
+async function sendCode(address: string, code: string) {
   await sendMail(
     address,
-    "Verify your Halo Lab account",
-    `Welcome to Halo Lab!\n\nConfirm your email address to activate your account:\n${link}\n\nThis link expires in ${VERIFY_HOURS} hours. If you didn’t create an account, you can ignore this email.`,
-    `<p>Welcome to Halo Lab!</p><p>Confirm your email address to activate your account:</p><p><a href="${link}">Verify my email</a></p><p>This link expires in ${VERIFY_HOURS} hours. If you didn’t create an account, you can ignore this email.</p>`,
+    `${code} is your Halo Lab verification code`,
+    `Your Halo Lab verification code is ${code}\n\nIt expires in ${CODE_MINUTES} minutes. If you didn’t try to sign up, you can ignore this email.`,
+    `<p>Your Halo Lab verification code is:</p><p style="font-size:28px;font-weight:700;letter-spacing:6px">${code}</p><p>It expires in ${CODE_MINUTES} minutes. If you didn’t try to sign up, you can ignore this email.</p>`,
   );
 }
 
-const CHECK_INBOX = "We’ve sent a verification link to your email. Open it to activate your account, then log in.";
-
-export async function register(fields: Record<string, unknown>, req: Request, _res: Response) {
+export async function register(fields: Record<string, unknown>, _req: Request, _res: Response) {
   const address = email(fields.email);
   const password = fields.password;
   if (typeof password !== "string" || password.length < MIN_PASSWORD_LENGTH || password.length > MAX_PASSWORD_LENGTH) {
     throw new FormError(`Use a password between ${MIN_PASSWORD_LENGTH} and ${MAX_PASSWORD_LENGTH} characters.`);
   }
+  if (!(await hasMailServer(address))) throw new FormError("Invalid email address.");
   const salt = randomBytes(16).toString("hex");
   const hash = await passwordHash(password, salt);
-  const token = randomBytes(32).toString("hex");
+  const code = randomInt(0, 1_000_000).toString().padStart(6, "0");
   const sql = await database();
-  // An address that never verified keeps its original password; we only issue a fresh link to its inbox.
+  // An address that never verified keeps its original password; we only issue a fresh code to its inbox.
   const [user] = await sql<{ id: number }[]>`
-    INSERT INTO halolab.users (email, password_salt, password_hash, email_verified, verify_token_hash, verify_expires_at)
-    VALUES (${address}, ${salt}, ${hash.toString("hex")}, false, ${tokenHash(token)}, now() + ${VERIFY_HOURS}::int * interval '1 hour')
+    INSERT INTO halolab.users (email, password_salt, password_hash, email_verified, verify_token_hash, verify_expires_at, verify_attempts)
+    VALUES (${address}, ${salt}, ${hash.toString("hex")}, false, ${codeHash(address, code)}, now() + ${CODE_MINUTES}::int * interval '1 minute', 0)
     ON CONFLICT (email) DO UPDATE
-      SET verify_token_hash = EXCLUDED.verify_token_hash, verify_expires_at = EXCLUDED.verify_expires_at
+      SET verify_token_hash = EXCLUDED.verify_token_hash, verify_expires_at = EXCLUDED.verify_expires_at, verify_attempts = 0
       WHERE halolab.users.email_verified = false
     RETURNING id
   `;
   if (!user) throw new FormError("An account with that email already exists. Log in instead.", 409);
-  await sendVerification(req, address, token);
-  return { verify: true, message: CHECK_INBOX };
+  await sendCode(address, code);
+  return { verify: true, email: address, message: CHECK_INBOX };
 }
 
-export async function resendVerification(fields: Record<string, unknown>, req: Request, _res: Response) {
+export async function resendVerification(fields: Record<string, unknown>, _req: Request, _res: Response) {
   const address = email(fields.email);
-  const token = randomBytes(32).toString("hex");
+  const code = randomInt(0, 1_000_000).toString().padStart(6, "0");
   const sql = await database();
-  // At most one new link per minute per account; unknown or already-verified addresses get the same reply.
+  // At most one new code per minute per account; unknown or already-verified addresses get the same reply.
   const [user] = await sql<{ id: number }[]>`
     UPDATE halolab.users
-    SET verify_token_hash = ${tokenHash(token)}, verify_expires_at = now() + ${VERIFY_HOURS}::int * interval '1 hour'
+    SET verify_token_hash = ${codeHash(address, code)}, verify_attempts = 0,
+        verify_expires_at = now() + ${CODE_MINUTES}::int * interval '1 minute'
     WHERE email = ${address} AND email_verified = false
-      AND (verify_expires_at IS NULL OR verify_expires_at < now() + ${VERIFY_HOURS}::int * interval '1 hour' - interval '1 minute')
+      AND (verify_expires_at IS NULL OR verify_expires_at < now() + ${CODE_MINUTES}::int * interval '1 minute' - interval '1 minute')
     RETURNING id
   `;
-  if (user) await sendVerification(req, address, token);
-  return { verify: true, message: CHECK_INBOX };
+  if (user) await sendCode(address, code);
+  return { verify: true, email: address, message: CHECK_INBOX };
 }
 
-export async function verifyEmail(req: Request, res: Response) {
-  const token = typeof req.query.token === "string" ? req.query.token : "";
-  let verified = false;
-  if (/^[0-9a-f]{64}$/.test(token)) {
-    const sql = await database();
-    const rows = await sql`
-      UPDATE halolab.users SET email_verified = true, verify_token_hash = NULL, verify_expires_at = NULL
-      WHERE verify_token_hash = ${tokenHash(token)} AND verify_expires_at > now() RETURNING id
-    `;
-    verified = rows.length > 0;
+export async function verifyCode(fields: Record<string, unknown>, req: Request, res: Response) {
+  const address = email(fields.email);
+  const code = typeof fields.code === "string" ? fields.code.trim() : "";
+  if (!/^\d{6}$/.test(code)) throw new FormError("Enter the 6-digit code.");
+  const sql = await database();
+  const [user] = await sql<{ id: number; email_verified: boolean; hash: string | null; fresh: boolean; attempts: number }[]>`
+    SELECT id, email_verified, verify_token_hash AS hash, coalesce(verify_expires_at > now(), false) AS fresh, verify_attempts AS attempts
+    FROM halolab.users WHERE email = ${address}
+  `;
+  if (!user) throw new FormError("Incorrect code.");
+  if (user.email_verified) throw new FormError("This email is already verified. Log in instead.", 409);
+  if (!user.hash || !user.fresh || user.attempts >= MAX_CODE_ATTEMPTS) {
+    throw new FormError("That code has expired. Request a new one.");
   }
-  res.redirect(303, `/login?verified=${verified ? 1 : 0}`);
+  if (user.hash !== codeHash(address, code)) {
+    await sql`UPDATE halolab.users SET verify_attempts = verify_attempts + 1 WHERE id = ${user.id}`;
+    throw new FormError("Incorrect code.");
+  }
+  return startSession(req, res, address, async tx => {
+    const [verified] = await tx<{ id: number }[]>`
+      UPDATE halolab.users SET email_verified = true, verify_token_hash = NULL, verify_expires_at = NULL, verify_attempts = 0
+      WHERE id = ${user.id} AND verify_token_hash = ${codeHash(address, code)} RETURNING id
+    `;
+    if (!verified) throw new FormError("That code has expired. Request a new one.");
+    return verified.id;
+  });
 }
 
 export async function login(fields: Record<string, unknown>, req: Request, res: Response) {
@@ -175,7 +200,7 @@ export async function login(fields: Record<string, unknown>, req: Request, res: 
   // Do the same expensive password check for unknown addresses.
   const hash = await passwordHash(password, user?.password_salt ?? "00".repeat(16));
   if (!user || !timingSafeEqual(hash, Buffer.from(user.password_hash, "hex"))) throw invalid;
-  if (!user.email_verified) throw new FormError("Please verify your email first. Check your inbox for the verification link.", 403);
+  if (!user.email_verified) throw new FormError("Please verify your email first. Enter the code we emailed you.", 403);
   return startSession(req, res, address, () => user.id);
 }
 

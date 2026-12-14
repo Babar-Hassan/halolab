@@ -15,7 +15,8 @@ CREATE TABLE IF NOT EXISTS halolab.users (
 ALTER TABLE halolab.users
   ADD COLUMN IF NOT EXISTS email_verified boolean NOT NULL DEFAULT true,
   ADD COLUMN IF NOT EXISTS verify_token_hash text,
-  ADD COLUMN IF NOT EXISTS verify_expires_at timestamptz;
+  ADD COLUMN IF NOT EXISTS verify_expires_at timestamptz,
+  ADD COLUMN IF NOT EXISTS verify_attempts integer NOT NULL DEFAULT 0;
 
 CREATE TABLE IF NOT EXISTS halolab.login_sessions (
   id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
