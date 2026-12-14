@@ -15,8 +15,11 @@ export default function AuthPage({ mode }: { mode: Mode }) {
   const login = mode === "login";
   const [busy, setBusy] = useState(true);
   const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
+  const [unverifiedEmail, setUnverifiedEmail] = useState("");
   const inFlight = useRef(false);
   const search = window.location.search;
+  const verified = new URLSearchParams(search).get("verified");
 
   useEffect(() => {
     document.title = `${login ? "Log in" : "Sign up"} — Halo Lab`;
@@ -39,6 +42,8 @@ export default function AuthPage({ mode }: { mode: Mode }) {
     inFlight.current = true;
     setBusy(true);
     setError("");
+    setNotice("");
+    setUnverifiedEmail("");
     const fields = new FormData(event.currentTarget);
     try {
       const response = await fetch(`/api/auth/${mode}`, {
@@ -49,6 +54,12 @@ export default function AuthPage({ mode }: { mode: Mode }) {
       const result = await response.json().catch(() => null);
       if (!response.ok || result?.ok !== true) {
         setError(result?.error ?? "Something went wrong. Please try again.");
+        if (response.status === 403) setUnverifiedEmail(String(fields.get("email")));
+        return;
+      }
+      if (result.verify) {
+        setNotice(result.message);
+        event.currentTarget.reset();
         return;
       }
       window.location.assign(destination());
@@ -56,6 +67,30 @@ export default function AuthPage({ mode }: { mode: Mode }) {
       setError("Couldn’t reach the server. Please try again.");
     } finally {
       inFlight.current = false;
+      setBusy(false);
+    }
+  }
+
+  async function resend() {
+    setBusy(true);
+    setError("");
+    try {
+      const response = await fetch("/api/auth/resend", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: unverifiedEmail }),
+      });
+      const result = await response.json().catch(() => null);
+      if (response.ok && result?.ok === true) {
+        setNotice(result.message);
+        setUnverifiedEmail("");
+        setError("");
+      } else {
+        setError(result?.error ?? "Couldn’t send the email. Please try again.");
+      }
+    } catch {
+      setError("Couldn’t reach the server. Please try again.");
+    } finally {
       setBusy(false);
     }
   }
@@ -106,7 +141,15 @@ export default function AuthPage({ mode }: { mode: Mode }) {
                   Use {MIN_PASSWORD_LENGTH}–{MAX_PASSWORD_LENGTH} characters for your password.
                 </p>
               )}
+              {verified === "1" && <p className="auth-success" role="status">Email verified! You can log in now.</p>}
+              {verified === "0" && <p className="contact-account-error" role="alert">That verification link is invalid or has expired. Sign up again or log in to get a new one.</p>}
+              {notice && <p className="auth-success" role="status">{notice}</p>}
               {error && <p className="contact-account-error" role="alert">{error}</p>}
+              {unverifiedEmail && (
+                <p className="auth-note">
+                  <button type="button" className="contact-account-link" disabled={busy} onClick={resend}>Resend verification email</button>
+                </p>
+              )}
               <button type="submit" className="contact-submit" disabled={busy}>
                 {login ? "Log in" : "Sign up"}
               </button>

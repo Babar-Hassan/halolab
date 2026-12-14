@@ -53,6 +53,7 @@
 }
 .contact-masthead {
   position: absolute;
+  z-index: 5;
   top: 0;
   left: 0;
   display: flex;
@@ -159,6 +160,11 @@
 .auth-card .auth-fields {
   grid-template-columns: minmax(0, 1fr);
   margin-bottom: 1rem;
+}
+.auth-success {
+  margin: 0 0 1rem;
+  color: #0a7a3d;
+  font-size: 0.875rem;
 }
 .auth-note {
   margin: 0 0 1rem;

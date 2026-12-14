@@ -11,6 +11,12 @@ CREATE TABLE IF NOT EXISTS halolab.users (
   created_at timestamptz NOT NULL DEFAULT now()
 );
 
+-- Accounts that already existed stay verified (the default); new sign-ups insert FALSE until the emailed link is used.
+ALTER TABLE halolab.users
+  ADD COLUMN IF NOT EXISTS email_verified boolean NOT NULL DEFAULT true,
+  ADD COLUMN IF NOT EXISTS verify_token_hash text,
+  ADD COLUMN IF NOT EXISTS verify_expires_at timestamptz;
+
 CREATE TABLE IF NOT EXISTS halolab.login_sessions (
   id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   user_id integer NOT NULL REFERENCES halolab.users(id),

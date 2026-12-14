@@ -30,6 +30,7 @@ const port = Number(values.port ?? process.env.PORT ?? 3000);
 const host = values.host ?? "0.0.0.0";
 const app = express();
 app.disable("x-powered-by");
+app.set("trust proxy", 1);
 app.use("/api", api);
 
 if (!values["api-only"]) {
