@@ -196,11 +196,11 @@ export default function Header({ light = false, hideOnScroll = false }: { light?
 
   return (
     <>
-      {/* The page dims and blurs under an open menu with a .5s fade, like halo-lab.com */}
+      {/* Only the mobile menu dims the page; desktop dropdowns leave the page visible */}
       <div
         onClick={closeMenus}
         className={`fixed inset-0 z-40 bg-[#02021e]/40 backdrop-blur-[45px] transition-opacity duration-500 motion-reduce:transition-none ${
-          activeMenu || mobileOpen ? "opacity-100" : "pointer-events-none opacity-0"
+          mobileOpen ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
         aria-hidden="true"
       />

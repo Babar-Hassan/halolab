@@ -7,7 +7,7 @@
 }
 .destination .header-nav-light > a:hover,
 .destination .header-nav-light button[aria-expanded]:is(:hover, [aria-expanded="true"]) {
-  color: var(--blue);
+  color: #a16207;
 }
 .destination-button {
   display: inline-flex;
