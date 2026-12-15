@@ -372,7 +372,7 @@ export default function Header({ light = false, hideOnScroll = false }: { light?
                   <button
                     type="button"
                     onClick={() => setMobileSubmenu("services")}
-                    className="w-full flex items-center justify-between py-3 text-[1.75rem] font-medium text-[#02021e] hover:text-[#3719ca] transition-colors cursor-pointer"
+                    className="w-full flex items-center justify-between py-3 text-[1.75rem] font-medium text-red-600 hover:text-[#3719ca] transition-colors cursor-pointer"
                   >
                     <span>Services</span>
                     <ChevronRight className="w-6 h-6 text-[#02021e]" />
@@ -381,7 +381,7 @@ export default function Header({ light = false, hideOnScroll = false }: { light?
                   <button
                     type="button"
                     onClick={() => setMobileSubmenu("industries")}
-                    className="w-full flex items-center justify-between py-3 text-[1.75rem] font-medium text-[#02021e] hover:text-[#3719ca] transition-colors cursor-pointer"
+                    className="w-full flex items-center justify-between py-3 text-[1.75rem] font-medium text-red-600 hover:text-[#3719ca] transition-colors cursor-pointer"
                   >
                     <span>Industries</span>
                     <ChevronRight className="w-6 h-6 text-[#02021e]" />
@@ -389,7 +389,7 @@ export default function Header({ light = false, hideOnScroll = false }: { light?
 
                   <a
                     href="/projects"
-                    className="w-full flex items-center justify-between py-3 text-[1.75rem] font-medium text-[#02021e] hover:text-[#3719ca] transition-colors cursor-pointer"
+                    className="w-full flex items-center justify-between py-3 text-[1.75rem] font-medium text-red-600 hover:text-[#3719ca] transition-colors cursor-pointer"
                   >
                     <span>Projects</span>
                   </a>
@@ -397,7 +397,7 @@ export default function Header({ light = false, hideOnScroll = false }: { light?
                   <button
                     type="button"
                     onClick={() => setMobileSubmenu("studio")}
-                    className="w-full flex items-center justify-between py-3 text-[1.75rem] font-medium text-[#02021e] hover:text-[#3719ca] transition-colors cursor-pointer"
+                    className="w-full flex items-center justify-between py-3 text-[1.75rem] font-medium text-red-600 hover:text-[#3719ca] transition-colors cursor-pointer"
                   >
                     <span>Studio</span>
                     <ChevronRight className="w-6 h-6 text-[#02021e]" />
