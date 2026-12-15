@@ -269,7 +269,7 @@ export default function Header({ light = false, hideOnScroll = false }: { light?
               // Hovering a plain nav link (Projects) closes an open menu, like halo-lab.com.
               const target = event.target as Element;
               if (event.pointerType !== "touch" && !target.closest("[data-nav-dropdown]") && target.closest("a")) changeMenu(null);
-            }} className={`hidden min-[992px]:flex items-stretch gap-12 text-sm font-medium tracking-[.04em] ${lightHeader ? "header-nav-light text-red-600" : "text-red-600"}`}>
+            }} className={`hidden min-[992px]:flex items-stretch gap-12 text-sm font-medium tracking-[.04em] ${lightHeader ? "header-nav-light text-white" : "text-white"}`}>
             <DesktopDropdown menu="services" activeMenu={activeMenu} onChange={changeMenu} instant={switching}>
               <ServicesMenu />
             </DesktopDropdown>
@@ -279,7 +279,7 @@ export default function Header({ light = false, hideOnScroll = false }: { light?
 
             <a
               href="/projects"
-              className="inline-flex items-center py-1.5 uppercase hover:text-red-600/70 cursor-pointer"
+              className="inline-flex items-center py-1.5 uppercase hover:text-white/70 cursor-pointer"
             >
               <span className="halo-roll-link" data-roll="Projects">
                 <span>Projects</span>

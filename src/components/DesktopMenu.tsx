@@ -59,7 +59,7 @@ export function DesktopDropdown({ menu, activeMenu, onChange, children, instant 
         ref={trigger}
         aria-expanded={open}
         aria-controls={`nav-${menu}`}
-        className={`group flex items-center gap-1.5 uppercase cursor-pointer transition-colors duration-200 hover:text-red-600 ${open ? "text-red-600" : ""}`}
+        className={`group flex items-center gap-1.5 uppercase cursor-pointer transition-colors duration-200 hover:text-white ${open ? "text-white" : ""}`}
         onClick={(event) => {
           const mouseClick =
             event.nativeEvent instanceof PointerEvent && event.nativeEvent.pointerType === "mouse";
